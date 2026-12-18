@@ -16,10 +16,10 @@ This guide explains how to use Large Language Models (LLMs) as translation engin
 ## Where to edit prompts (per API)
 
 :::note[v4.0.0]
-Since v4.0.0, you can add your own instructions without editing files: use **Translation prompt** → **Append translation instructions** in the [Translation Tab](/docs/config-translation#translation-prompt). The `_Internal` paths below are from v3.x. With the v4.0.0 Rust backend, the prompt files are read from a `translation_settings` folder next to the program; the exact location in an installed copy has not been verified for this page.
+Since v4.0.0, you can add your own instructions without editing files: use **Translation prompt** → **Append translation instructions** in the [Translation Tab](/docs/config-translation#translation-prompt). The `_internal` paths below are inside the folder that contains `VRCT.exe`.
 :::
 
-- Location: `_Internal/translation_settings/prompt`
+- Location: `_internal/translation_settings/prompt`
 - Files (one per API):
   - OpenAI: `translation_openai.yml`
   - Ollama: `translation_ollama.yml`
@@ -38,7 +38,7 @@ Since v4.0.0, you can add your own instructions without editing files: use **Tra
 ## Default supported languages and customization
 - Default basis: The initial language list is based on ChatGPT (OpenAI) defaults.
 - User-editable: You can add or remove languages freely to suit your audience or multi-target translation needs.
-- Location: `_Internal/translation_settings/languages`
+- Location: `_internal/translation_settings/languages`
 - File note: `languages.yml` uses **display names as keys** (e.g., `Japanese`, `English`) mapped to backend language codes as values. Follow existing naming patterns per backend.
 
 ## How to Customize Prompts
@@ -146,11 +146,11 @@ system_prompt: |
 
 ## Step-by-step examples
 1. Adjust a prompt
-   - Open `_Internal/translation_settings/prompt/translation_openai.yml`.
+   - Open `_internal/translation_settings/prompt/translation_openai.yml`.
    - Edit the `system_prompt` section to modify translation style and instructions.
    - Refer to the customization examples above and adjust for your use case.
 2. Update language list
-   - Open `_Internal/translation_settings/languages/languages.yml`.
+   - Open `_internal/translation_settings/languages/languages.yml`.
    - Add or remove entries. **Use display names as keys** (e.g., `Japanese`) and backend codes as values (e.g., `ja`). Copy nearby examples for formatting.
 3. Apply changes
    - Save your edits and restart the application. Confirm updates in the translation engine settings and language picker.

@@ -31,7 +31,8 @@ C:\Users\{YourUsername}\AppData\Local\VRCT
     │   └── {CTRANSLATE2_WEIGHT_TYPE}   ← config.jsonの値と完全一致させること
     │       ├── config.json
     │       ├── model.bin
-    │       └── ...
+    │       ├── ...
+    │       └── tokenizer   ← トークナイザーのファイル（下記「トークナイザー」参照）
     └── whisper
         ├── tiny
         ├── base              （デフォルトで必要）
@@ -43,7 +44,9 @@ C:\Users\{YourUsername}\AppData\Local\VRCT
         ├── medium
         ├── large-v1
         ├── large-v2
-        └── large-v3
+        ├── large-v3
+        ├── large-v3-turbo
+        └── large-v3-turbo-int8
 ```
 
 :::important
@@ -94,6 +97,21 @@ VRCTには **CTranslate2（翻訳）モデル** と **Whisper（音声認識）�
 
 または、Hugging Faceの [JustFrederik/nllb-200-distilled-600M-ct2-int8](https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/tree/main) モデルページからダウンロードすることもできます。
 
+#### トークナイザー（必須）
+
+VRCTは翻訳モデルのトークナイザーを、モデルのフォルダ内の `tokenizer` フォルダから読み込みます。フォルダの構成はHugging Faceのキャッシュと同じです。これがないと翻訳モデルを読み込めません。
+
+デフォルトのモデルでは、`tokenizer.json`（上記の `tokenizer.json` と同じファイル）を次の場所に配置してください：
+
+```
+weights\ctranslate2\nllb-200-distilled-600M-ct2-int8\tokenizer\models--facebook--nllb-200-distilled-600M
+├── refs
+│   └── main        ← f8d333a098d19b4fd9a8b18f94170487ad3f821d だけを書いたテキストファイル（拡張子なし）
+└── snapshots
+    └── f8d333a098d19b4fd9a8b18f94170487ad3f821d
+        └── tokenizer.json
+```
+
 ---
 
 ### Whisper（音声認識）
@@ -111,17 +129,21 @@ VRCTには **CTranslate2（翻訳）モデル** と **Whisper（音声認識）�
 | large-v1 | [Hugging Face](https://huggingface.co/Systran/faster-whisper-large-v1/tree/main) | |
 | large-v2 | [Hugging Face](https://huggingface.co/Systran/faster-whisper-large-v2/tree/main) | |
 | large-v3 | [Hugging Face](https://huggingface.co/Systran/faster-whisper-large-v3/tree/main) | |
+| large-v3-turbo | [Hugging Face](https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2/tree/main) | |
+| large-v3-turbo-int8 | [Hugging Face](https://huggingface.co/Zoont/faster-whisper-large-v3-turbo-int8-ct2/tree/main) | |
 
-各Whisperモデルについて、以下の **4ファイル** をダウンロードしてください：
+**tiny** から **large-v2** までは、以下の **4ファイル** をダウンロードしてください：
 - `config.json`
 - `model.bin`
 - `tokenizer.json`
 - `vocabulary.txt`
 
-:::note
-Systranシリーズのwhisperモデルに必要なファイルは上記の4つのみです。
-`preprocessor_config.json` や `vocabulary.json` は **不要** です。
-:::
+**large-v3**、**large-v3-turbo**、**large-v3-turbo-int8** は、以下の **5ファイル** をダウンロードしてください：
+- `config.json`
+- `model.bin`
+- `preprocessor_config.json`
+- `tokenizer.json`
+- `vocabulary.json`
 
 **`base` モデルの直接ダウンロードリンク：**
 
@@ -134,7 +156,7 @@ Systranシリーズのwhisperモデルに必要なファイルは上記の4つ�
 
 ## それでも解決しない場合
 
-1. **フォルダ名を確認する** — `weights\ctranslate2\` 以下のCTranslate2フォルダ名が、`config.json` の `CTRANSLATE2_WEIGHT_TYPE` と完全に一致しているか確認してください。名前の不一致が最も多い原因です。
+1. **フォルダ名を確認する** — `weights\ctranslate2\` 以下のCTranslate2フォルダ名が、`config.json` の `CTRANSLATE2_WEIGHT_TYPE` と完全に一致しているか確認してください。名前の不一致が最も多い原因です。[トークナイザー](#トークナイザー必須)が配置されているかも確認してください。
 
 2. **VPN・プロキシ・ウイルス対策ソフトを確認する** — 自動ダウンロードが失敗する場合、VPN・プロキシ・ウイルス対策ソフトが `huggingface.co` への接続をブロックしていないか確認してください。
 
