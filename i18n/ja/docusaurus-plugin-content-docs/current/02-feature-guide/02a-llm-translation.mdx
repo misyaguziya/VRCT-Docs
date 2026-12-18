@@ -14,6 +14,11 @@ slug: /feature-guide/llm-translation
 - ユーザー編集可能: 用途（ゲーム内チャット、技術文、カジュアル会話など）に応じて、ユーザーが自由にプロンプトを編集できます。
 
 ## API別プロンプトの編集場所
+
+:::note[v4.0.0]
+v4.0.0 からは、ファイルを編集しなくても、[翻訳タブ](/docs/config-translation) の **翻訳プロンプト** → **翻訳指示を追記** で指示を追加できます。下の `_Internal` のパスは v3.x のものです。v4.0.0 の Rust 版では、プロンプトのファイルはプログラムの横の `translation_settings` フォルダーから読まれます。インストールした環境での正確な場所は、このページでは確かめていません。
+:::
+
 - 場所: `_Internal/translation_settings/prompt`
 - ファイル（APIごと）:
   - OpenAI: `translation_openai.yml`

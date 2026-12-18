@@ -28,20 +28,21 @@ Choose the setup you want to install.
 - **Release Channel**: Choose **Stable** or **Beta**.
     - Beta gives you early access, but it may be less stable.
     - Switching channels changes which releases future update notifications follow. A warning is shown when you switch.
-- **Device build**: Choose **CPU** or **GPU (CUDA)**.
+- **Device build**: Choose **CPU**, **GPU (CUDA)**, or **GPU (AMD)**.
     - **GPU (CUDA)** can run faster on NVIDIA GPUs, but it needs about 5 GB of additional disk space and download.
+    - **GPU (AMD)** (since v4.0.0) runs translation and transcription on supported AMD GPUs: Radeon RX 7000 / 9000 series or Ryzen AI 300 series. It needs about 1 GB of additional disk space (about 400 MB of additional download).
 - **Version to Install**: Choose the release to install. The list shows releases on the channel you selected.
     - Choose a past release to downgrade. Config file compatibility is not guaranteed when you downgrade.
     - If no release is available on the selected channel, the list shows a message.
 
-Use **Check for Updates** to refresh the list of releases.
+Use **Check for Updates** to refresh the list of releases. If the list cannot be loaded (for example, because of GitHub's rate limit), the list from the last successful check is shown.
 
 ## Review the Change
 Before you install, a table compares the **Current** setup with the setup **After install**, so you can see what will change.
 
 Warnings appear in these cases:
 - Downgrading to an earlier version
-- Switching to the GPU (CUDA) build, which needs additional download size
+- Switching to a GPU build (CUDA or AMD), which needs additional download size
 - Switching the release channel
 
 ## Install

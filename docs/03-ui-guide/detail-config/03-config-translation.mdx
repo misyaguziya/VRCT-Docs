@@ -8,14 +8,32 @@ sidebar_label: Translation Tab
 
 # Translation Tab
 Customize your translation engine settings.  
-The tab is grouped into three sections:
-- **AI Translation (Local)**: CTranslate2 models that run on your PC.
-- **External Translation API**: Cloud services that need an API key, such as DeepL, Gemini, and OpenAI.
-- **Local LLM & Compatible Server**: LM Studio, Ollama, and other OpenAI-compatible servers.
+The tab is grouped into two sections:
+- **Local AI translation**: Models that run on your PC without the internet (CTranslate2 and, since v4.0.0, llama.cpp).
+- **Translation APIs & Local LLMs**: Cloud services that need an API key (DeepL, PLaMo, Gemini, OpenAI, Groq, OpenRouter) and local or compatible servers (LM Studio, Ollama, OpenAI Compatible). Choose a service card to show its settings. The engine used for translation is chosen on the main window.
+
+:::note[v4.0.0]
+The layout changed in v4.0.0. The screenshot below is from v3.6.
+:::
 
 ![config-translation-overview.png](./img/config-translation-overview.png)
 
-## AI Translation (Local)
+## Local AI translation
+
+### Local AI translation model
+Translates on this PC without the internet. One list holds both kinds of models:
+
+- **High accuracy (GPU recommended)**: llama.cpp models (new in v4.0.0).
+    | Model | Download size | License |
+    |---|---|---|
+    | PLaMo 3 Translate 0.8B | about 573 MB | PLaMo Community License |
+    | PLaMo 3 Translate 2B | about 1.81 GB | PLaMo Community License |
+    | Hy-MT3 1.8B | about 1.35 GB | Apache-2.0 |
+- **Light (fast on CPU)**: The CTranslate2 models you have downloaded (see below).
+
+A llama.cpp model that is not downloaded yet is downloaded when you choose it. Its state is shown next to the list: **Starts when translation is needed**, **Starting…**, or **Ready**. If it cannot start, setting the AI translation processing device to **CPU** may help. Languages that the selected model does not support are removed from the language lists, and saved settings (including presets) are moved automatically.
+
+Download, cancel, and delete models, and check their sizes, in the [Models Tab](./config-models).
 
 ### CTranslate2 Model and Settings
 - **CTranslate2 Model**: Select the local model for offline transcription/translation (if available).
@@ -64,7 +82,7 @@ Enter your API keys for services like DeepL or OpenAI if you are using their pai
 ### Plamo API
 - **Plamo API Key**: Enter your API key for using Plamo translation services.
 - **Select Plamo Model**: Choose the specific Plamo model for translation.
-    - Various models are available for different languages and purposes.
+    - Since v4.0.0, the translation models `plamo-3.0-translate` and `plamo-3.0-translate-trial` are available once the API key is set.
     - Refer to the Plamo documentation for details on each model.
 
 ### Gemini API
@@ -114,3 +132,11 @@ Enter your API keys for services like DeepL or OpenAI if you are using their pai
     - When pointing at a non-official endpoint, verify pricing, security, and model compatibility at your own risk.
 - **OpenAI-Compatible API Key**: Enter the API key for that server, if it requires one.
 - **Select OpenAI-Compatible Model**: Choose the model to use for translation.
+
+## Translation prompt
+Available for services that use a prompt (since v4.0.0).
+
+- **System prompt (read-only)**: Shows the prompt VRCT sends. **Copy saved template** copies it.
+- **Append translation instructions**: Enter instructions such as "Translate in a polite tone." and save. They are appended to the end of the default prompt, for each service. Save an empty field to clear them.
+
+Searching the settings for "Translation prompt" opens the settings of a supported service. See also the [LLM Translation](/docs/feature-guide/llm-translation) guide.

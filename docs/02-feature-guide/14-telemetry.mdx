@@ -8,60 +8,63 @@ sidebar_label: Telemetry
 
 # Telemetry
 
-VRCT collects anonymous usage statistics to help improve the application. This page explains what data is collected, how you can control it, and the privacy guarantees we provide.
+VRCT collects anonymous usage statistics to help improve the application. This page explains what data is collected, how you can control it, and what is never sent.
+
+:::note[v4.0.0]
+Since v4.0.0, telemetry is sent to **PostHog** instead of Aptabase. This page describes v4.0.0.
+:::
 
 ## Overview
 
-Telemetry helps us understand how VRCT is used and identify areas for improvement. All data collection is:
-- **Anonymous**: No personal identification information
-- **Privacy-focused**: No sensitive data is ever collected
-- **User-controlled**: You can disable it at any time
-- **Transparent**: See exactly what's collected below
+- **Anonymous**: No personal identification information, and no ID that stays the same across launches
+- **User-controlled**: You can turn it off at any time. When it is off, nothing is sent, and unsent data is discarded. It is on by default.
+- **Official builds only**: Only the distributed builds send data. Forks and local builds send nothing.
 
 ## What Data is Collected?
 
-### Event Data
+### `app_started` (each launch)
 
-VRCT tracks the following **events only**:
+- Whether this is the first launch ever, of the day, of the week, or of the month (used to count users without an ID)
+- The processing device for translation and transcription (CPU, NVIDIA, or AMD) and a range of GPU memory (no model names)
+- The translation and transcription engines, the Whisper and translation model types, the UI language, and the source and target languages
+- Whether features are on: VR overlays and the VR UI form, OBS browser source, WebSocket server, sending to VRChat, and whether hint words are used (not their content)
 
-| Event | Description | Data Sent |
-|-------|-------------|-----------|
-| `app_started` | App launch | None |
-| `app_closed` | App shutdown | None |
-| `session_heartbeat` | Active session (every 5 min) | None |
-| `core_feature` | Feature usage | Feature name only: `"translation"`, `"mic_speech_to_text"`, `"speaker_speech_to_text"`, `"text_input"` |
+### `session_summary` (once, on the launch after a normal exit)
 
-### What Data is NOT Collected
+- How many messages were processed per route (mic, speaker, chat transcribe, chat) and how many were translated
+- Median translation and transcription times
+- How many messages were sent or pasted with the VR keyboard
+- Startup time and session length
+
+### `error` (the same error at most once a day)
+
+- The error type, and short labels such as the engine name, the kind of failure, mic or speaker, and the model type
+- For an internal crash only: the source file name and line number
+
+### Added to every event
+
+- The VRCT version, a random ID per session (renewed after an hour without use), the time, and a random ID per event
+- The OS and its build number, and the name and version of the sending library
+- The country estimated from the IP address (the IP address itself is discarded)
+
+## What Data is NOT Collected
 
 We **never** collect:
-- ❌ Personal identification data (usernames, IDs, device serials)
-- ❌ Message content or input text
-- ❌ Voice audio data
-- ❌ UI state (window position, minimized status)
-- ❌ System information (hardware specs, OS details)
-- ❌ File paths or document names
+- ❌ Message or conversation content, voice audio, or screen content
+- ❌ User names, PC names, file paths, or device model names (GPU, microphone, and so on)
+- ❌ The content of hint words or word filters, API keys, or custom URLs
+- ❌ An ID that stays the same across launches
+- ❌ IP addresses, or location finer than the country
 
 ## How to Control Telemetry
 
-For detailed instructions on enabling or disabling telemetry, please refer to the [Other Tab configuration guide](/docs/config-other#telemetry).
+For instructions on enabling or disabling telemetry, refer to the [Other Tab configuration guide](/docs/config-other#telemetry).
 
 ## Privacy & Security
 
-### Data Transmission
-
-- **Service**: [Aptabase](https://aptabase.com)
+- **Service**: [PostHog](https://posthog.com) (US cloud)
 - **Protocol**: HTTPS (encrypted)
-- **Retention**: Limited by Aptabase policy
-- **Access**: Only VRCT developers can view analytics dashboard
-
-### Your Privacy Rights
-
-- You control whether telemetry is enabled
-- You can disable it at any time without penalty
+- **Access**: Only VRCT developers can view the analytics
 - No data is sold or shared with third parties
-- Data is stored securely by Aptabase
 
-### Privacy Policy
-
-For detailed information about how Aptabase handles data, see:
-- [Aptabase Privacy Policy](https://aptabase.com/legal/privacy)
+For how PostHog handles data, see the [PostHog Privacy Policy](https://posthog.com/privacy).
