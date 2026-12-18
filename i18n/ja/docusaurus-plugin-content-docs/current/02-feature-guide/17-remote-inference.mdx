@@ -1,0 +1,112 @@
+---
+sidebar_position: 17
+slug: /feature-guide/remote-inference
+title: 推論を別の PC に任せる
+description: VRCT は VRChat の PC に置いたまま、音声認識と翻訳だけを別の PC の OpenAI 互換サーバーに任せます。
+sidebar_label: 推論を別の PC に任せる
+---
+
+# 推論を別の PC に任せる（音声認識・翻訳）
+
+VRChat の PC の GPU に余裕がないときは、重い処理である **音声認識と翻訳** を、同じネットワークにある別の PC に任せられます。VRCT 本体は VRChat の PC に置いたままです。
+
+- マイクとスピーカーの音声は、これまでどおり VRChat の PC の VRCT が取り込みます。NDI などで別の PC に音声を送る必要はありません。
+- VRCT は、VAD で区切った 1 発話ずつの音声を音声認識のサーバーへ、翻訳する文を翻訳のサーバーへ送ります。
+- どちらのサーバーも **OpenAI 互換の API** が必要です。VRCT からは、音声認識の **Custom** と、翻訳の **OpenAI 互換** でつなぎます。
+
+:::caution[確かめた構成]
+この手順は、VRCT **v4.0.0-beta.1** で、**1 台の PC** の LAN のアドレスを使い、Docker の speaches（`Systran/faster-whisper-small`）と llama.cpp の `llama-server`（Qwen2.5 3B Q4_K_M）で、マイクだけを確かめたものです。次の点は **未検証** です：物理的に 2 台の PC での動作、ファイアウォールの規則の効き方、スピーカー（聞き取り）の文字起こし、翻訳サーバーとしての LM Studio、v4.0.0 の正式版での動作。
+:::
+
+## 用意するもの
+
+- **VRChat の PC**：VRCT v4.0.0 以降。
+- **サーバーにする PC**：同じネットワークにある PC（GPU があると速い）。
+    - OpenAI 互換の **音声認識** サーバー。例：[speaches](https://github.com/speaches-ai/speaches)
+    - OpenAI 互換の **チャット** サーバー（翻訳用）。例：llama.cpp の `llama-server`
+    - 下のコマンドの例は、Docker と NVIDIA の GPU（`--gpus=all`）を使います。
+- サーバーにする PC の LAN の IP アドレス。例では `<サーバーのIP>` と書きます。
+- 各サーバーの API キー（自分で決めた文字列）。VRCT は空のキーを受け付けません。
+
+## 1. 音声認識のサーバーを起動する
+
+Docker の speaches の例：
+
+```bash
+docker run --gpus=all -p 8000:8000 -e API_KEY=<キー> \
+  -v hf-hub-cache:/home/ubuntu/.cache/huggingface/hub \
+  ghcr.io/speaches-ai/speaches:latest-cuda
+```
+
+**VRCT を設定する前に、モデルをダウンロードしてください。** ダウンロード前は `/v1/models` が空で、VRCT はモデルの無いサーバーを受け付けません。
+
+```bash
+curl -X POST -H "Authorization: Bearer <キー>" http://<サーバーのIP>:8000/v1/models/Systran/faster-whisper-small
+curl -H "Authorization: Bearer <キー>" http://<サーバーのIP>:8000/v1/models
+```
+
+2 つ目のコマンドで、モデルが一覧に出れば準備できています。API キーを設定した speaches は、`/health` を含むすべての要求でキーが必要です。
+
+## 2. 翻訳のサーバーを起動する
+
+Docker の llama.cpp `llama-server` の例：
+
+```bash
+docker run --gpus=all -p 8080:8080 ghcr.io/ggml-org/llama.cpp:server-cuda \
+  -hf Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M --host 0.0.0.0 --port 8080 \
+  --api-key <キー> -ngl 99 -c 4096
+```
+
+キーを付けた `GET http://<サーバーのIP>:8080/v1/models` で、モデルが一覧に出ることを確かめます。
+
+## 3. サーバーの PC でポートを開ける
+
+サーバーにする PC のファイアウォールで、ポート（例では 8000 と 8080）を **プライベートのネットワークと、ローカルのサブネットに限って** 開けてください。
+
+:::danger[セキュリティ]
+通信は暗号化されない HTTP です。信頼できるネットワークか VPN の中だけで使ってください。これらのポートをインターネットに公開しないでください。
+:::
+
+## 4. VRCT で音声認識を設定する
+
+1. 設定を開き、[音声認識タブ](/docs/config-transcription) を選びます。
+2. **Custom** のカードを選び、**接続を設定** を押します。
+3. **サーバーの URL** に `http://<サーバーのIP>:8000/v1` を入れて保存します。
+4. **API キー** にサーバーのキーを入れて保存します。キーが通ると、**モデル** にサーバーのモデルが出ます。
+5. モデル（例：`Systran/faster-whisper-small`）を選びます。
+6. **スピーカーは別のエンジンにする** がオンのときは、スピーカーも **Custom** にします。
+7. **今の認識** を確かめます。マイクもスピーカーも **Custom** になっていれば完了です。
+
+## 5. VRCT で翻訳を設定する
+
+1. [翻訳タブ](/docs/config-translation) で **OpenAI 互換** のカードを選びます。
+2. **OpenAI 互換エンドポイント URL** に `http://<サーバーのIP>:8080/v1` を入れて保存します。
+3. **OpenAI 互換 APIキー** にサーバーのキーを入れて保存します。
+4. **OpenAI 互換モデルを選択** でモデルを選びます。
+5. メイン画面で、翻訳エンジンを **OpenAI 互換** にします。
+
+## 注意
+
+:::warning[speech.cpp のモデルはこの PC で動きます]
+speech.cpp のモデル（**ローカル AI 音声認識** の言語別・多言語のモデル）は、いつも VRChat の PC の上で動きます。VRCT から、サーバーにこれらのモデルを動かさせることはできません。音声認識をサーバーに任せるときは、各側を speech.cpp のモデルを選んだ **ローカル AI 音声認識** ではなく、**Custom** にしてください。ローカル AI 音声認識のままの側は、この PC の CPU や GPU を使い続けます。
+:::
+
+- v4.0.0-beta.1 では、言語に割り当てた speech.cpp のモデルが、その言語では Custom のサーバーより優先されていました。beta.2 からは、モデルを側（マイク・スピーカー）ごとに選ぶ形に変わっています。beta.1 で言語別のモデルを使っていた場合は、更新後に **今の認識** を確かめてください。
+- **ヒント語** は、Custom を含む API のエンジンでは使われません。
+- **予備のエンジン** は、speech.cpp のモデルが言語に対応していないときだけ使われます。ある側で speech.cpp のモデルを使い続けつつ、対応していない言語だけをサーバーに任せたいときは、予備のエンジンに Custom を選べます。
+
+## 遅延の目安
+
+上の確かめた構成で測った値です（VRCT のログ、マイクのみ）。
+
+- 音声認識（speaches、温まった状態）：1 発話あたり 362〜660 ms（中央値 547 ms）
+- 翻訳：47〜534 ms（中央値 148 ms）
+- 話し終わりから訳文が出るまで：470〜1,037 ms（中央値 710 ms）
+
+冷えた状態からは大きく遅れます。音声認識の初回はモデルの読み込みで約 10 秒、翻訳の初回は約 2.4 秒かかりました。speaches は、使われないモデルを既定で 300 秒後に外すため、間が空いた後の最初の発話も遅くなります。
+
+## うまくいかないとき
+
+- **キーを保存してもモデルが出ない**：音声認識のサーバーで先にモデルをダウンロードし、`/v1/models` に出ることを確かめてください。
+- **キーが通らない**：URL（末尾が `/v1`）、キー、ファイアウォール、サーバーが動いているかを確かめてください。
+- **Windows の curl で試すとき**：日本語の文を JSON の本文として `-d` で送ると、UTF-8 が壊れることがあります。試す文を英語にするか、`--data-binary @ファイル` で送ってください。

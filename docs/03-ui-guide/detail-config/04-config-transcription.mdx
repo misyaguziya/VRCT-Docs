@@ -11,11 +11,9 @@ Customize the transcription settings for microphone and speaker audio in the Tra
 
 ## Mic Transcription
 ![config-transcription-mic-overview.png](./img/config-transcription-mic-overview.png)
-- **Mic Record Timeout** : Set the timeout duration for microphone recording.
-    - Detects silence and, when the specified number of seconds passes, the system considers the voice input to have ended. (Second(s))
-    - Set it to **0** to disable the recording timeout (unlimited recording). Phrase boundaries are still determined by silence detection and **Mic Phrase Timeout**.
-- **Mic Phrase Timeout** : Set the timeout duration for microphone phrase detection.
-    - Transcription processing is performed at intervals of the specified number of seconds.
+- **Recording time limit** (formerly *Mic Record Timeout*): The maximum length of each recording when VAD is off. With VAD on, detected speech determines the boundaries. (Second(s))
+    - Set it to **0** to disable the limit (unlimited recording). Phrase boundaries are still determined by silence detection and **Pause between phrases**.
+- **Pause between phrases** (formerly *Mic Phrase Timeout*): When VAD is off, a pause longer than this starts a new phrase.
 - **Mic Max Queued Messages**: Set the maximum number of transcribed messages that can pile up before being sent.
     - If more messages pile up than this number, the oldest ones are discarded without being sent to VRChat. This setting does not change how many words a message contains.
 - **Mic Word Filter**: Enable or disable word filtering for microphone transcription.
@@ -23,62 +21,115 @@ Customize the transcription settings for microphone and speaker audio in the Tra
 
 ## Speaker Transcription
 ![config-transcription-speaker-overview.png](./img/config-transcription-speaker-overview.png)
-- **Speaker Record Timeout** : Set the timeout duration for speaker recording.
-    - Detects silence and, when the specified number of seconds has passed, considers the speaker input to have ended. (Second(s))
-    - Set it to **0** to disable the recording timeout (unlimited recording). Phrase boundaries are still determined by silence detection and **Speaker Phrase Timeout**.
-- **Speaker Phrase Timeout** : Set the timeout duration for speaker phrase detection.
-    - Transcription processing is performed at intervals of the specified number of seconds.
+- **Recording time limit**: The same setting as for the mic, applied to speaker audio.
+    - Set it to **0** to disable the limit. Phrase boundaries are still determined by silence detection and **Pause between phrases**.
+- **Pause between phrases**: When VAD is off, a pause longer than this starts a new phrase.
 - **Speaker Max Queued Messages**: Set the maximum number of transcribed messages that can pile up before being shown in the log.
     - If more messages pile up than this number, the oldest ones are discarded without being shown. This setting does not change how many words a message contains.
 
 ## Transcription Engines
+:::note[v4.0.0]
+The engine section was reorganized in v4.0.0. The mic and the speaker can use different engines, local transcription can use **speech.cpp** models as well as Whisper, and a **Fallback engine** covers languages that the chosen model does not support. The screenshot below is from v3.6 and does not show these settings yet.
+:::
+
 ![config-transcription-engines-overview.png](./img/config-transcription-engines-overview.png)
-- **Transcription Engine Used For Speech Recognition**: Select the engine used for speech-to-text (e.g., Google, Whisper).
-- **Whisper Model**: Choose the Whisper model for transcription (if Whisper is selected).
+
+### Current recognition
+Shows the engine and model that the mic and the speaker actually use right now. When a speech.cpp model does not support the current language, this line says which fallback engine is used instead, or that nothing is recognized.
+
+### Transcription Engine Used For Speech Recognition
+Choose the engine from the cards:
+
+| Engine | Tag | Description |
+|---|---|---|
+| Google | Free | Online recognition. No setup needed. |
+| Local AI transcription | This PC | Recognizes speech on this PC with a Whisper or speech.cpp model. |
+| OpenAI Whisper | API | Needs an API key from your OpenAI dashboard. |
+| Groq Whisper | API | Needs an API key from Groq Console. |
+| Deepgram | API | Needs an API key from Deepgram Console. |
+| Custom | API | Any OpenAI-compatible speech-to-text server. Enter the **Server URL** (for example `http://localhost:8000/v1`), the **API key**, then choose the **Model**. See [Remote Inference on Another PC](/docs/feature-guide/remote-inference). |
+
+For an API engine, press **Set up** on its card to enter the key. After the key is saved, the models the service offers appear in the list.
+
+:::caution
+API engines ignore hint words and send your audio to the selected service.
+:::
+
+### Use a different engine for the speaker
+When off, the mic and the speaker use the same engine. Turn it on to choose a separate engine for the speaker (**Mic recognition engine** and **Speaker recognition engine**). For example, recognize your own voice with Whisper and the other players' voices with a speech.cpp model.
+
+### Local AI transcription model
+Appears when a side uses **Local AI transcription**. Choose the model for that side. Models that are not downloaded are marked; download them in the [Models Tab](./config-models).
+
+- **Whisper models** support all languages and are shared by the mic and the speaker.
+
     | Model Name | Size | Description |
     |------------|------|-------------|
-    | tiny       | 74.5 MB| Fastest, lowest accuracy |
+    | tiny       | 74.5 MB| Fastest, least accurate |
     | base       | 141 MB | Fast, low accuracy |
     | small      | 463 MB | Balanced speed and accuracy |
-    | medium     | 1.42 GB | Slower, higher accuracy |
+    | medium     | 1.42 GB | Slow, high accuracy |
     | large-v1   | 2.87 GB | Slowest, highest accuracy |
     | large-v2   | 2.87 GB | Slowest, highest accuracy |
     | large-v3   | 2.87 GB | Slowest, highest accuracy |
-    | large-v3-turbo-int8 | 794MB | Slower, higher accuracy, optimized for performance |
+    | large-v3-turbo-int8 | 794MB | Slow, high accuracy, optimized for performance |
     | large-v3-turbo      | 1.58GB | Slowest, highest accuracy, optimized for performance |
-    - **Download Button**: If you haven't downloaded the selected Whisper model yet, click this button to download it.
 
-- **Processing Device Used For AI transcription**: Select the processing device for transcription tasks.
-    - **Processing Device**:
-        - **CPU**: Use the computer's CPU for transcription processing.
-        - **GPU**: Use the computer's GPU for transcription processing (if available).
-        :::tip[tip]
-        If you want to use the GPU for transcription, you need to install the GPU (CUDA) build of VRCT.  
-        Refer to the [Updater Tab](./config-updater) page for more details.
-        :::
-    - **Processing Type**:
-        | Type | Accuracy | Speed | Description |
-        |------|----------|-------|-------------|
-        | Automatic | Auto | Auto | Automatically selects the best processing type based on your hardware capabilities. |
-        | int8 | Low | Fast | Uses 8-bit integer precision for faster processing with lower memory usage. |
-        | int8_float16 | Medium | Fast | Uses a combination of 8-bit integer and 16-bit floating-point precision for a balance between speed and accuracy. |
-        | int8_bfloat16 | Medium | Fast | Uses a combination of 8-bit integer and bfloat16 precision for efficient processing on compatible hardware. |
-        | int8_float32 | High | Medium | Uses a combination of 8-bit integer and 32-bit floating-point precision for higher accuracy. |
-        | int16 | Low | Medium | Uses 16-bit integer precision for lower memory usage. |
-        | bfloat16 | Medium | Medium | Uses bfloat16 precision for efficient processing on compatible hardware. |
-        | float16 | Medium | Medium | Uses 16-bit floating-point precision for a balance between speed and accuracy. |
-        | float32 | High | Slow | Uses 32-bit floating-point precision for the highest accuracy. |
+- **speech.cpp models** are faster but support fewer languages. Each model runs in its own speech.cpp server on this PC. The first start takes tens of seconds.
 
-        :::tip[tip]
-        The optimal Processing Type varies depending on your hardware environment.   
-        Please try several options to find what works best for you.
-        :::
-        Reference: https://opennmt.net/CTranslate2/quantization.html
+    | Model | Languages | Download size |
+    |---|---|---|
+    | Haas-ja v1.0 | Japanese | about 656 MB |
+    | Kanaria v1.0 | Japanese | about 282 MB |
+    | KLab-ASR v1.0 | Japanese (non-commercial use only) | about 653 MB |
+    | Parakeet ja dialogue | Japanese (conversation) | about 661 MB |
+    | Parakeet v3 | 24 European languages (no Japanese) | about 1.26 GB |
+    | Qwen3-ASR 0.6B | 28 languages including Japanese | about 842 MB |
+    | Qwen3-ASR 1.7B | 28 languages including Japanese | about 2.18 GB |
+    | Cohere Transcribe 2.0 | 14 languages including Japanese | about 2.30 GB |
+    | Cohere Transcribe 2.0 (Q4_K) | 14 languages including Japanese | about 1.22 GB |
+    | Cohere Transcribe 2.0 Nano | 14 languages including Japanese | about 493 MB |
+
+    Sizes are from the VRCT model catalog and are rounded. Check the license of each model in the [Models Tab](./config-models).
+
+### Fallback engine
+The engine used when the chosen speech.cpp model does not support the spoken language (the side's language on the current preset). Choose **Local (Whisper model)**, Google, or an API engine that is already connected. **None (do not recognize)** pauses recognition on that side instead. The default is the local Whisper model.
+
+### Processing Device Used For AI transcription
+Whisper and speech.cpp both use this device for local transcription.
+
+- **Processing Device**:
+    - **CPU**: Uses the computer's CPU.
+    - **GPU**: Uses the GPU if available.
+    :::tip[tip]
+    To use a GPU, install the GPU build of VRCT: **GPU (CUDA)** for NVIDIA or **GPU (AMD)** for supported AMD GPUs.  
+    Refer to the [Updater Tab](./config-updater) page for more details.
+    :::
+- **Processing Type**:
+    | Type | Accuracy | Speed | Description |
+    |------|----------|-------|-------------|
+    | Automatic | Auto | Auto | Automatically selects the best processing type based on your hardware capabilities. |
+    | int8 | Low | Fast | Uses 8-bit integer precision for faster processing with lower memory usage. |
+    | int8_float16 | Medium | Fast | Uses a combination of 8-bit integer and 16-bit floating-point precision for a balance between speed and accuracy. |
+    | int8_bfloat16 | Medium | Fast | Uses a combination of 8-bit integer and bfloat16 precision for efficient processing on compatible hardware. |
+    | int8_float32 | High | Medium | Uses a combination of 8-bit integer and 32-bit floating-point precision for higher accuracy. |
+    | int16 | Low | Medium | Uses 16-bit integer precision for lower memory usage. |
+    | bfloat16 | Medium | Medium | Uses bfloat16 precision for efficient processing on compatible hardware. |
+    | float16 | Medium | Medium | Uses 16-bit floating-point precision for a balance between speed and accuracy. |
+    | float32 | High | Slow | Uses 32-bit floating-point precision for the highest accuracy. |
+
+    Reference: https://opennmt.net/CTranslate2/quantization.html
+
+### Hint words
+Register up to a few dozen names or terms (for example your friends' names) to help local Whisper recognize them. The list is shared by the mic and the speaker. Separate several words with commas to add them at once.
+
+- If noise is transcribed as a hint word, shorten the list or enable VAD.
+- Do not add everyday words such as greetings. They may be left out of the transcription.
 
 ## Additional Settings(Whisper Model)
 ![config-transcription-advanced-settings-overview.png](./img/config-transcription-advanced-settings-overview.png)
 
-These settings appear only when **Whisper** is selected as the transcription engine.
+These settings appear only for a side that uses **Local AI transcription**.
 
 - **Mic Avg Logprob**: Set the average log probability threshold for microphone transcription. Default: -0.8. Closer to 0 accepts only high-confidence speech and suppresses hallucinations.
 - **Mic No Speech prob**: Set the no speech threshold for microphone transcription. Default: 0.6. Segments above this value are treated as silence. Closer to 0 is stricter, so even faint speech is transcribed.
