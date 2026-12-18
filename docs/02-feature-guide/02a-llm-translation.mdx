@@ -1,13 +1,13 @@
 ---
 sidebar_position: 2.5
 title: LLM Translation Engines — Deep Dive & Customization
-description: How to use and customize prompts and languages for LLM-based translation engines (OpenAI, Ollama, LM Studio, Gemini, Plamo, Groq, Open Router).
+description: How to use and customize prompts and languages for LLM-based translation engines (OpenAI, Ollama, LM Studio, Gemini, PLaMo, Groq, OpenRouter, OpenAI Compatible).
 slug: /feature-guide/llm-translation
 ---
 
 # LLM Translation Engines — Deep Dive & Customization
 
-This guide explains how to use Large Language Models (LLMs) as translation engines, why prompts are necessary, and how you can customize both prompts and supported languages. It applies to the following APIs: OpenAI, Ollama, LM Studio, Gemini, Plamo, Groq, and Open Router.
+This guide explains how to use Large Language Models (LLMs) as translation engines, why prompts are necessary, and how you can customize both prompts and supported languages. It applies to the following APIs: OpenAI, Ollama, LM Studio, Gemini, PLaMo, Groq, OpenRouter, and OpenAI Compatible.
 
 ## Why prompts are required
 - Precision and style: LLMs follow detailed instructions. To consistently control translation quality, tone, terminology, formatting, and error handling, you should define prompts explicitly.
@@ -16,18 +16,19 @@ This guide explains how to use Large Language Models (LLMs) as translation engin
 ## Where to edit prompts (per API)
 
 :::note[v4.0.0]
-Since v4.0.0, you can add your own instructions without editing files: use **Translation prompt** → **Append translation instructions** in the [Translation Tab](/docs/config-translation#translation-prompt). The `_Internal` paths below are from v3.x. With the v4.0.0 Rust backend, the prompt files are read from a `translation_settings` folder next to the program; the exact location in an installed copy has not been verified for this page.
+Since v4.0.0, you can add your own instructions without editing files: use **Translation prompt** → **Append translation instructions** in the [Translation Tab](/docs/config-translation#translation-prompt). The `_internal` paths below are inside the folder that contains `VRCT.exe`.
 :::
 
-- Location: `_Internal/translation_settings/prompt`
+- Location: `_internal/translation_settings/prompt`
 - Files (one per API):
   - OpenAI: `translation_openai.yml`
   - Ollama: `translation_ollama.yml`
   - LM Studio: `translation_lmstudio.yml`
   - Gemini: `translation_gemini.yml`
-  - Plamo: `translation_plamo.yml`
+  - PLaMo: `translation_plamo.yml`
   - Groq: `translation_groq.yml`
-  - Open Router: `translation_openrouter.yml`
+  - OpenRouter: `translation_openrouter.yml`
+  - OpenAI Compatible: `translation_openai_compatible.yml` (in the v4.0.0 source)
 - What to adjust:
   - Instruction roles (system/user), tone/style directives
   - Output format (plain text vs JSON), newline handling
@@ -37,7 +38,7 @@ Since v4.0.0, you can add your own instructions without editing files: use **Tra
 ## Default supported languages and customization
 - Default basis: The initial language list is based on ChatGPT (OpenAI) defaults.
 - User-editable: You can add or remove languages freely to suit your audience or multi-target translation needs.
-- Location: `_Internal/translation_settings/languages`
+- Location: `_internal/translation_settings/languages`
 - File note: `languages.yml` uses **display names as keys** (e.g., `Japanese`, `English`) mapped to backend language codes as values. Follow existing naming patterns per backend.
 
 ## How to Customize Prompts
@@ -145,11 +146,11 @@ system_prompt: |
 
 ## Step-by-step examples
 1. Adjust a prompt
-   - Open `_Internal/translation_settings/prompt/translation_openai.yml`.
+   - Open `_internal/translation_settings/prompt/translation_openai.yml`.
    - Edit the `system_prompt` section to modify translation style and instructions.
    - Refer to the customization examples above and adjust for your use case.
 2. Update language list
-   - Open `_Internal/translation_settings/languages/languages.yml`.
+   - Open `_internal/translation_settings/languages/languages.yml`.
    - Add or remove entries. **Use display names as keys** (e.g., `Japanese`) and backend codes as values (e.g., `ja`). Copy nearby examples for formatting.
 3. Apply changes
    - Save your edits and restart the application. Confirm updates in the translation engine settings and language picker.
@@ -231,7 +232,7 @@ History injection is available in all LLM clients:
 - OpenRouter
 - LM Studio
 - Ollama
-- Plamo
+- PLaMo
 
 ### Important Notes
 
@@ -253,4 +254,4 @@ History injection is available in all LLM clients:
 - What format should I use for languages?
   - Same as existing entries: use the language name as the key (e.g., `Japanese`, `English`) and set the backend code as the value (e.g., `ja`, `en`). Follow the format of nearby examples.
 - Which API should I choose?
-  - Depends on your environment and cost/performance needs. Cloud-first: OpenAI/Gemini. Local-first: Ollama/LM Studio. Domestic models: Plamo. Groq/Open Router are available depending on your infra and models.
+  - Depends on your environment and cost/performance needs. Cloud-first: OpenAI/Gemini. Local-first: Ollama/LM Studio. Domestic models: PLaMo. Groq/OpenRouter are available depending on your infra and models.

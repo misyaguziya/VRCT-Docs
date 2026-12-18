@@ -31,7 +31,8 @@ C:\Users\{YourUsername}\AppData\Local\VRCT
     │   └── {CTRANSLATE2_WEIGHT_TYPE}   ← folder name must match config.json exactly
     │       ├── config.json
     │       ├── model.bin
-    │       └── ...
+    │       ├── ...
+    │       └── tokenizer   ← tokenizer files (see "Tokenizer" below)
     └── whisper
         ├── tiny
         ├── base              (Required by default)
@@ -43,7 +44,9 @@ C:\Users\{YourUsername}\AppData\Local\VRCT
         ├── medium
         ├── large-v1
         ├── large-v2
-        └── large-v3
+        ├── large-v3
+        ├── large-v3-turbo
+        └── large-v3-turbo-int8
 ```
 
 :::important
@@ -94,6 +97,21 @@ Clicking the direct download links below will immediately start a download.
 
 Alternatively, browse the [JustFrederik/nllb-200-distilled-600M-ct2-int8](https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/tree/main) model page on Hugging Face.
 
+#### Tokenizer (required)
+
+VRCT reads the translation model's tokenizer from a `tokenizer` folder inside the model folder, laid out like the Hugging Face cache. Without it, the translation model does not load.
+
+For the default model, place `tokenizer.json` (the same file as `tokenizer.json` above) here:
+
+```
+weights\ctranslate2\nllb-200-distilled-600M-ct2-int8\tokenizer\models--facebook--nllb-200-distilled-600M
+├── refs
+│   └── main        ← a text file (no extension) that contains only f8d333a098d19b4fd9a8b18f94170487ad3f821d
+└── snapshots
+    └── f8d333a098d19b4fd9a8b18f94170487ad3f821d
+        └── tokenizer.json
+```
+
 ---
 
 ### Whisper (Transcription)
@@ -111,17 +129,21 @@ Place all downloaded files into `weights\whisper\{WHISPER_WEIGHT_TYPE}\`.
 | large-v1 | [Hugging Face](https://huggingface.co/Systran/faster-whisper-large-v1/tree/main) | |
 | large-v2 | [Hugging Face](https://huggingface.co/Systran/faster-whisper-large-v2/tree/main) | |
 | large-v3 | [Hugging Face](https://huggingface.co/Systran/faster-whisper-large-v3/tree/main) | |
+| large-v3-turbo | [Hugging Face](https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2/tree/main) | |
+| large-v3-turbo-int8 | [Hugging Face](https://huggingface.co/Zoont/faster-whisper-large-v3-turbo-int8-ct2/tree/main) | |
 
-For each Whisper model, download these **4 files**:
+For **tiny** to **large-v2**, download these **4 files**:
 - `config.json`
 - `model.bin`
 - `tokenizer.json`
 - `vocabulary.txt`
 
-:::note
-For Whisper models from the Systran series, only the above 4 files are needed.
-`preprocessor_config.json` and `vocabulary.json` are **not required**.
-:::
+For **large-v3**, **large-v3-turbo**, and **large-v3-turbo-int8**, download these **5 files**:
+- `config.json`
+- `model.bin`
+- `preprocessor_config.json`
+- `tokenizer.json`
+- `vocabulary.json`
 
 **Direct download links for the `base` model:**
 
@@ -134,7 +156,7 @@ For Whisper models from the Systran series, only the above 4 files are needed.
 
 ## Still having issues?
 
-1. **Check the folder name** — Make sure the CTranslate2 folder name under `weights\ctranslate2\` exactly matches `CTRANSLATE2_WEIGHT_TYPE` in `config.json`. A mismatch is the most common cause of failure.
+1. **Check the folder name** — Make sure the CTranslate2 folder name under `weights\ctranslate2\` exactly matches `CTRANSLATE2_WEIGHT_TYPE` in `config.json`. A mismatch is the most common cause of failure. Also check that the [tokenizer](#tokenizer-required) is in place.
 
 2. **Check VPN / Proxy / Antivirus** — If automatic download is failing, verify that your VPN, proxy, or antivirus software is not blocking connections to `huggingface.co`.
 

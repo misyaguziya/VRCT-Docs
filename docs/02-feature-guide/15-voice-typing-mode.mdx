@@ -26,12 +26,11 @@ This enables hands-free, voice-based text input in any VR app that supports clip
 
 1. Put on your VR headset (SteamVR or compatible runtime must be active)
 2. Open VRCT Config Window
-3. Navigate to the **VR Tab**
-4. Check the **Enable Voice Typing Mode** checkbox
-5. Click **Save**
+3. Navigate to the **Other** tab (since v4.0.0; it was in the VR tab before)
+4. Check the **Voice Typing Mode** checkbox. It applies immediately.
 
 :::warning[Important]
-Voice Typing Mode only works when actively in VR. Desktop mode will not trigger paste operations.
+The text is pasted only into the app that SteamVR is running (for example, VRChat). VRCT brings that window to the front, pastes, and then returns the focus. If SteamVR is not running or the app's window is not found, the text is only copied to the clipboard.
 :::
 
 ## How to Use
@@ -49,7 +48,7 @@ Voice Typing Mode only works when actively in VR. Desktop mode will not trigger 
 1. Open VRChat in VR
 2. Navigate to World Search
 3. Click the search field (to focus it)
-4. Open VRCT Config → VR Tab → Enable Voice Typing Mode
+4. Open VRCT Config → Other tab → check Voice Typing Mode
 5. Speak the world name (e.g., "Black Cat")
 6. Text appears in search field automatically
 7. Press Enter to search
@@ -65,10 +64,11 @@ Voice Typing Mode only works when actively in VR. Desktop mode will not trigger 
 
 ## Configuration
 
-### VR Tab Settings
+### Other Tab Settings
 
-**Enable Voice Typing Mode** (checkbox)
-- Voice transcription is automatically copied to clipboard and pasted into active VR applications
+**Voice Typing Mode** (checkbox)
+- Voice transcription is automatically copied to clipboard and pasted into the VR application
+- Only mic (Voice2Chatbox) messages are pasted. The pasted text follows **Message Format (Send)** in the Other tab, so it includes the translation when translation is on.
 
 ### Related Settings
 
@@ -114,7 +114,7 @@ Voice Typing Mode **does not require OSC** to be enabled. It works through:
 
 ### When Voice Typing Mode Won't Work
 
-- ❌ **Desktop mode** - Only works in active VR session
+- ❌ **Desktop mode** - Without SteamVR, the text is only copied, not pasted
 - ❌ **No clipboard support** - App must support paste operations
 - ❌ **Transcription disabled** - Voice2Chatbox must be enabled
 - ❌ **No microphone** - Microphone must be configured and available

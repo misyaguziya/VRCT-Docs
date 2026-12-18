@@ -38,8 +38,7 @@ Make sure you have selected the correct microphone device in VRCT settings befor
 
 1. Open the Config Window (click the gear icon)
 2. Navigate to the **Device** Tab
-3. Select your preferred microphone from the dropdown list
-4. Click Save
+3. In **Mic Device**, turn off **Auto Select** and choose your microphone from the list. The change applies immediately.
 
 For detailed device configuration, see the [Device Config Guide](/docs/config-device).
 
@@ -51,7 +50,7 @@ For detailed device configuration, see the [Device Config Guide](/docs/config-de
    - Transcription engine
    - Local AI transcription model (Whisper or speech.cpp, if Local AI transcription is selected)
    - Since v4.0.0, a separate engine for the speaker, and the fallback engine
-   - Mic Record Timeout and Mic Phrase Timeout
+   - Recording time limit and Pause between phrases (Mic section)
    - Mic Max Queued Messages and Mic Word Filter
 
 For detailed transcription settings, see the [Transcription Config Guide](/docs/config-transcription).
@@ -75,9 +74,8 @@ For details, see the [Device Tab](/docs/config-device) page.
 
 1. Enable Voice2Chatbox toggle
 2. Speak into your microphone
-3. Your speech will be transcribed to text in real-time
-4. The transcribed text appears in the chat input field
-5. When you finish speaking, the message is automatically processed
+3. When you finish speaking, your speech is transcribed to text
+4. The message is processed automatically and appears in the message log as a sent message
 
 ### With Translation
 
@@ -89,9 +87,9 @@ For details, see the [Device Tab](/docs/config-device) page.
 
 ## Features
 
-### Real-time Transcription
+### Automatic Transcription
 
-As you speak, you can see the text being transcribed in real-time in the input field.
+Each phrase is transcribed when you finish speaking and is shown in the message log. It is not typed into the input field.
 
 ### Multiple Language Support
 
@@ -106,7 +104,7 @@ Voice2Chatbox supports transcription in multiple languages:
 - And many more...
 
 :::tip[Tip]
-Select your speaking language in the transcription settings for better accuracy.
+The mic is recognized in **Your Language** on the main window. Set it to the language you speak for better accuracy.
 :::
 
 ## Best Practices
@@ -134,12 +132,12 @@ Select your speaking language in the transcription settings for better accuracy.
 - Test microphone in Windows settings
 
 :::note[v3.5.1]
-Set **Mic Record Timeout** to **0** to disable the recorder's wall-clock timeout. Recording remains available until silence detection or **Mic Phrase Timeout** ends the phrase.
+Set **Recording time limit** (formerly *Mic Record Timeout*) to **0** to disable the recorder's wall-clock timeout. Recording remains available until silence detection or **Pause between phrases** (formerly *Mic Phrase Timeout*) ends the phrase.
 :::
 
 ### Poor Transcription Accuracy
 
-- Select the correct language in transcription settings
+- Set **Your Language** on the main window to the language you speak
 - Reduce background noise
 - Speak more clearly and at moderate pace
 - Try a different transcription engine
