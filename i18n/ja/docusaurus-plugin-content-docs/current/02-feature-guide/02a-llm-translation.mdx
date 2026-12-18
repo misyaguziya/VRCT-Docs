@@ -1,13 +1,13 @@
 ---
 sidebar_position: 2.5
 title: LLM翻訳エンジン — 詳細とカスタマイズ
-description: OpenAI / Ollama / LM Studio / Gemini / Plamo / Groq / Open Router などのLLM翻訳で、プロンプトと対応言語を編集・運用する方法。
+description: OpenAI / Ollama / LM Studio / Gemini / PLaMo / Groq / OpenRouter などのLLM翻訳で、プロンプトと対応言語を編集・運用する方法。
 slug: /feature-guide/llm-translation
 ---
 
 # LLM翻訳エンジン — 詳細とカスタマイズ
 
-このガイドでは、LLM（大規模言語モデル）を翻訳エンジンとして利用する際に、なぜプロンプトが必要か、そしてプロンプトや翻訳可能言語をどのようにカスタマイズできるかを説明します。対象APIは OpenAI / OpenAI互換エンドポイント（v3.5.0〜）/ Ollama / LM Studio / Gemini / Plamo / Groq / Open Router です。
+このガイドでは、LLM（大規模言語モデル）を翻訳エンジンとして利用する際に、なぜプロンプトが必要か、そしてプロンプトや翻訳可能言語をどのようにカスタマイズできるかを説明します。対象APIは OpenAI / OpenAI互換エンドポイント（v3.5.0〜）/ Ollama / LM Studio / Gemini / PLaMo / Groq / OpenRouter です。
 
 ## なぜプロンプトが必要か
 - 精度とスタイル: LLMは明確な指示に従って出力します。翻訳品質・語調・用語統一・整形・エラーハンドリングを安定させるには、プロンプトの設計が重要です。
@@ -16,19 +16,20 @@ slug: /feature-guide/llm-translation
 ## API別プロンプトの編集場所
 
 :::note[v4.0.0]
-v4.0.0 からは、ファイルを編集しなくても、[翻訳タブ](/docs/config-translation) の **翻訳プロンプト** → **翻訳指示を追記** で指示を追加できます。下の `_Internal` のパスは v3.x のものです。v4.0.0 の Rust 版では、プロンプトのファイルはプログラムの横の `translation_settings` フォルダーから読まれます。インストールした環境での正確な場所は、このページでは確かめていません。
+v4.0.0 からは、ファイルを編集しなくても、[翻訳タブ](/docs/config-translation) の **翻訳プロンプト** → **翻訳指示を追記** で指示を追加できます。下の `_internal` のパスは、`VRCT.exe` があるフォルダーの中にあります。
 :::
 
-- 場所: `_Internal/translation_settings/prompt`
+- 場所: `_internal/translation_settings/prompt`
 - ファイル（APIごと）:
   - OpenAI: `translation_openai.yml`
   - OpenAI互換エンドポイント: OpenAIと同じ書式のYAML（フォルダ内のファイル名を確認してください）
   - Ollama: `translation_ollama.yml`
   - LM Studio: `translation_lmstudio.yml`
   - Gemini: `translation_gemini.yml`
-  - Plamo: `translation_plamo.yml`
+  - PLaMo: `translation_plamo.yml`
   - Groq: `translation_groq.yml`
-  - Open Router: `translation_openrouter.yml`
+  - OpenRouter: `translation_openrouter.yml`
+  - OpenAI 互換: `translation_openai_compatible.yml`（v4.0.0 のソース）
 - 調整ポイント:
   - 指示ロール（system/user）、語調・スタイル指定
   - 出力形式（プレーンテキスト/JSON）、改行の扱い
@@ -38,7 +39,7 @@ v4.0.0 からは、ファイルを編集しなくても、[翻訳タブ](/docs/c
 ## 翻訳可能言語のデフォルトと変更
 - デフォルト基準: 初期の対応言語は ChatGPT（OpenAI）基準のリストです。
 - ユーザー編集可能: 対象コミュニティや配信先に合わせて、言語の追加・削除が可能です。
-- 場所: `_Internal/translation_settings/languages`
+- 場所: `_internal/translation_settings/languages`
 - ファイル注意: `languages.yml` では **言語名（例: `Japanese`, `English`）がキー** で、値にバックエンドの言語コードを設定します。既存の書式に従ってください。
 
 ## プロンプトのカスタマイズ方法
@@ -146,11 +147,11 @@ system_prompt: |
 
 ## 具体的な手順例
 1. プロンプトの調整
-  - `_Internal/translation_settings/prompt/translation_openai.yml` を開きます。
+  - `_internal/translation_settings/prompt/translation_openai.yml` を開きます。
   - `system_prompt` セクションを編集し、翻訳スタイルや指示を変更します。
   - 上記のカスタマイズ例を参考に、用途に合わせて調整してください。
 2. 言語リストの更新
-  - `_Internal/translation_settings/languages/languages.yml` を開き、必要なエントリを追加・削除します。
+  - `_internal/translation_settings/languages/languages.yml` を開き、必要なエントリを追加・削除します。
   - **キーは言語名（例: `Japanese`）**、値はバックエンドコード（例: `ja`）です。近い例をコピーしてフォーマットを合わせてください。
 3. 反映確認
   - 編集を保存してアプリを再起動し、翻訳エンジン設定や言語選択で変更を確認します。
@@ -233,7 +234,7 @@ history:
 - OpenRouter
 - LM Studio
 - Ollama
-- Plamo
+- PLaMo
 
 ### 注意点
 
@@ -255,4 +256,4 @@ history:
 - 言語はどう書けばいい？
   - 既存と同様に、キーに言語名（例: `Japanese`, `English`）、値にバックエンドのコード（例: `ja`, `en`）を設定してください。近くの例を参考に書式を合わせてください。
 - どのAPIを使うべき？
-  - 環境やコスト・性能要件によります。クラウド中心なら OpenAI/Gemini、ローカル重視なら Ollama/LM Studio、国内モデルなら Plamo。インフラや利用モデルに応じて Groq / Open Router も選択できます。
+  - 環境やコスト・性能要件によります。クラウド中心なら OpenAI/Gemini、ローカル重視なら Ollama/LM Studio、国内モデルなら PLaMo。インフラや利用モデルに応じて Groq / OpenRouter も選択できます。

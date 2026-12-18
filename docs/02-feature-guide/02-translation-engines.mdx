@@ -25,18 +25,18 @@ Different translation engines offer various advantages in terms of speed, qualit
 
 ## Available Engines
 
-### AI Translation (Default)
+### Local AI translation (Default)
 
-This engine uses a locally running AI translation model based on the CTranslate2 library.
+This engine (shown as **Local AI translation** on the main window) uses a locally running AI translation model based on the CTranslate2 library.
 
 **Model**:
 - m2m100(Facebook's Multilingual Machine Translation model supporting 100 languages.)
-- nllb-200(Meta's Multilingual Machine Translation model supporting 200 languages.)
+- nllb-200(Meta's Multilingual Machine Translation model supporting 200 languages.) The default model is **NLLB-200 distilled 600M**.
 - Since v4.0.0, llama.cpp models: PLaMo 3 Translate (0.8B / 2B) and Hy-MT3 1.8B. They are listed as **High accuracy (GPU recommended)** in **Local AI translation model** on the [Translation Tab](/docs/config-translation). When one of them is selected, it is used instead of the CTranslate2 model.
 
 :::info[Info]
-To use this engine, you need to have the AI Translation model downloaded and configured.  
-Please refer to the [ctranslate2-model-and-settings](/docs/config-translation#ctranslate2-model-and-settings) page for more details.
+To use this engine, you need to have a local AI translation model downloaded and selected.  
+Please refer to the [CTranslate2 models](/docs/config-translation#ctranslate2-model-and-settings) section and the [Models Tab](/docs/config-models) for more details.
 :::
 
 **Advantages**:
@@ -82,7 +82,11 @@ You can select different AI models in the [Translation Settings](/docs/config-tr
 - Quick translations
 - Wide language support
 
-### DeepL/DeepL API
+### DeepL API
+
+:::info[v3.5.0]
+The web-scraping version of DeepL was removed. Only the **DeepL API** is available, and you need to enter a DeepL API key in the [Translation Tab](/docs/config-translation).
+:::
 
 **Advantages**:
 - High translation quality
@@ -92,7 +96,7 @@ You can select different AI models in the [Translation Settings](/docs/config-tr
 
 **Disadvantages**:
 - Requires internet connection
-- API key required or limited free usage (API quota)
+- API key required (the API has its own usage limits)
 - Limited language support compared to others
 
 **Best For**:
@@ -164,10 +168,10 @@ You can select different AI models in the [Translation Settings](/docs/config-tr
 - Users needing context-aware translations
 - Complex or nuanced messages
 
-### Plamo API
+### PLaMo API
 
 **Advantages**:
-- Uses Rinna's Plamo LLMs for Japanese-centric translation
+- Uses Preferred Networks' PLaMo LLMs for Japanese-centric translation
 - Good for Japanese to other languages and vice versa
 - Continuously improving with AI advancements
 
@@ -197,7 +201,7 @@ You can select different AI models in the [Translation Settings](/docs/config-tr
 - Cost-conscious users
 - Real-time translation scenarios
 
-### Open Router API
+### OpenRouter API
 
 **Advantages**:
 - Access to multiple LLM providers through a single API
@@ -247,6 +251,26 @@ You can select different AI models in the [Translation Settings](/docs/config-tr
 - Privacy-conscious users
 - Users with Ollama setup
 
+### OpenAI Compatible
+
+:::info[v3.5.0]
+Besides the official OpenAI API, you can use **any OpenAI-compatible endpoint** as a separate translation service.
+:::
+
+**Advantages**:
+- Use services that offer an OpenAI-compatible API (cloud, self-hosted, or gateways)
+- Set the endpoint URL, model, and API key yourself
+- Context-aware translation with LLMs
+
+**Disadvantages**:
+- The endpoint must be reachable (internet or local network)
+- Some endpoints require an API key
+- Response format and quality depend on the service
+
+**Best For**:
+- Users who run their own LLM gateway or server (see [Remote Inference on Another PC](/docs/feature-guide/remote-inference))
+- Users of OpenAI-compatible services other than OpenAI
+
 ### Other Engines
 
 VRCT continuously adds support for more translation engines. Check the Config Window for the latest available options.
@@ -258,12 +282,12 @@ VRCT continuously adds support for more translation engines. Check the Config Wi
 - **Papago**: Korean, Japanese, Chinese
 - **Google Translate**: Most other languages
 - **OpenAI/Gemini**: Context-aware translations
-- **Plamo**: Japanese-centric translations
+- **PLaMo**: Japanese-centric translations
 - **Groq**: Fast and high-quality translations
-- **Open Router**: Flexible translations with multiple models
+- **OpenRouter**: Flexible translations with multiple models
 
 ### For Privacy
-- **AI Translation**: Works completely offline
+- **Local AI translation**: Works completely offline
 - **LM Studio**: Local server-based translation
 - **Ollama**: Local server-based translation
 
@@ -274,12 +298,12 @@ VRCT continuously adds support for more translation engines. Check the Config Wi
 - **OpenAI/Gemini**: Fast with good context handling
 
 ### For Free Use
-- **AI Translation**: No API key needed
+- **Local AI translation**: No API key needed
 - **Google Translate**: limited free usage
 - **Papago**: limited free usage
 - **Bing Translate**: limited free usage
 - **Groq**: limited free usage and low cost options
-- **Open Router**: Multiple providers with free options available
+- **OpenRouter**: Multiple providers with free options available
 
 ## Configuration
 
@@ -289,15 +313,14 @@ Some translation engines require API keys:
 
 1. Open the Config Window
 2. Navigate to the **Translation** Tab
-3. Enter your API key for the desired engine
-4. Save settings
+3. Choose the service card and enter your API key
+4. Press **Save** next to the key
 
 For detailed configuration, see the [Translation Config Guide](/docs/config-translation).
 
-### Engine Priority
+### Engine per Preset
 
-When using multiple target languages, you can set different engines for each target language based on:
-- Language pair compatibility
+The translation engine is chosen for each [language preset](/docs/feature-guide/language-presets). All target languages in a preset use the same engine. Engines that do not support the selected languages cannot be chosen.
 
 ## Performance Considerations
 

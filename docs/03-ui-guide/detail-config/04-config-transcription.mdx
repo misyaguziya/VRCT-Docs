@@ -7,7 +7,8 @@ sidebar_label: Transcription Tab
 ---
 
 # Transcription Tab
-Customize the transcription settings for microphone and speaker audio in the Transcription Tab of the Config Window
+Customize the transcription settings for microphone and speaker audio in the Transcription Tab of the Config Window.  
+Since v4.0.0, the tab shows **Transcription Engines** first, then the **Mic** and **Speaker** sections.
 
 ## Mic Transcription
 ![config-transcription-mic-overview.png](./img/config-transcription-mic-overview.png)
@@ -93,7 +94,7 @@ Appears when a side uses **Local AI transcription**. Choose the model for that s
     Sizes are from the VRCT model catalog and are rounded. Check the license of each model in the [Models Tab](./config-models).
 
 ### Fallback engine
-The engine used when the chosen speech.cpp model does not support the spoken language (the side's language on the current preset). Choose **Local (Whisper model)**, Google, or an API engine that is already connected. **None (do not recognize)** pauses recognition on that side instead. The default is the local Whisper model.
+The engine used when the chosen speech.cpp model does not support the spoken language (the side's language on the current preset). Choose **Local (Whisper model)**, Google, or an API engine that is already connected (Groq Whisper, OpenAI Whisper, or Custom; Deepgram is not in this list). **None (do not recognize)** pauses recognition on that side instead. The default is the local Whisper model.
 
 ### Processing Device Used For AI transcription
 Whisper and speech.cpp both use this device for local transcription.
@@ -132,7 +133,7 @@ Register up to a few dozen names or terms (for example your friends' names) to h
 These settings appear only for a side that uses **Local AI transcription**.
 
 - **Mic Avg Logprob**: Set the average log probability threshold for microphone transcription. Default: -0.8. Closer to 0 accepts only high-confidence speech and suppresses hallucinations.
-- **Mic No Speech prob**: Set the no speech threshold for microphone transcription. Default: 0.6. Segments above this value are treated as silence. Closer to 0 is stricter, so even faint speech is transcribed.
+- **Mic No Speech prob**: Set the no speech threshold for microphone transcription. Default: 0.6. Segments above this value are treated as silence and ignored. Closer to 0 treats more segments as silence: fewer hallucinations from noise, but quiet speech is more likely to be ignored. Closer to 1 picks up quiet speech, but silence and noise are more likely to be transcribed by mistake.
 - **Speaker Avg Logprob**: Set the average log probability threshold for speaker transcription. Default: -0.8.
 - **Speaker No Speech prob**: Set the no speech threshold for speaker transcription. Default: 0.6.
 

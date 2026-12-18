@@ -17,21 +17,21 @@ Choosing an earlier version is available from v3.6.0 onward. You cannot go back 
 
 ## Current Status
 The top of the tab shows the version you are running and its release channel (Stable or Beta).  
-If you are on the latest version, a message says no update is needed.
+If you are on the latest version, a message says no update is needed. Otherwise, the install button is shown next to it.
 
-## Choose Version and Build
+## Pick a Different Version or Build
 
 ![Updater tab: current status and choices](./img/updater-status.png)
 
-Choose the setup you want to install.
+Choose the setup you want to install. The options are shown in this order:
 
-- **Release Channel**: Choose **Stable** or **Beta**.
-    - Beta gives you early access, but it may be less stable.
-    - Switching channels changes which releases future update notifications follow. A warning is shown when you switch.
 - **Device build**: Choose **CPU**, **GPU (CUDA)**, or **GPU (AMD)**.
     - **GPU (CUDA)** can run faster on NVIDIA GPUs, but it needs about 5 GB of additional disk space and download.
     - **GPU (AMD)** (since v4.0.0) runs translation and transcription on supported AMD GPUs: Radeon RX 7000 / 9000 series or Ryzen AI 300 series. It needs about 1 GB of additional disk space (about 400 MB of additional download).
-- **Version to Install**: Choose the release to install. The list shows releases on the channel you selected.
+- **Release channel**: Choose **Stable** or **Beta**.
+    - Beta gives you early access, but it may be less stable.
+    - Switching channels changes which releases future update notifications follow. A warning is shown when you switch.
+- **Version to install**: Choose the release to install. The list shows releases on the channel you selected.
     - Choose a past release to downgrade. Config file compatibility is not guaranteed when you downgrade.
     - If no release is available on the selected channel, the list shows a message.
 
@@ -49,7 +49,7 @@ Warnings appear in these cases:
 The button label changes to match your selection.
 
 - **Update to Latest Version**: Shown when the latest version is selected.
-- **Install with This Setup** or **Reinstall with This Setup**: Shown for other choices, such as a past version, a different device build, or the same version with different settings.
+- **Reinstall with These Settings**: Shown for other choices, such as a past version, a different device build, or the same version with different settings.
 
 ## Related
 - [Installation](/docs/installation): How to install VRCT for the first time
