@@ -22,9 +22,9 @@ We commissioned this creation from creator [Done](https://x.com/done_vrc).
 
 ### Q: Which transcription engine should I use?
 
-VRCT offers two main transcription engines:
+VRCT offers these transcription engines (Transcription tab):
 
-- **Whisper**: Recommended for most users
+- **Local AI transcription** (Whisper or speech.cpp model): Recommended for most users
   - Works completely offline
   - More stable and reliable
   - Best for unstable network connections
@@ -35,7 +35,9 @@ VRCT offers two main transcription engines:
   - May not work in some regions with limited Google access
   - Can be affected by network issues
 
-**Recommendation**: Start with Whisper for the most reliable experience.
+- **API engines** (OpenAI Whisper, Groq Whisper, Deepgram, Custom): Need an API key or a compatible server, and send your audio to that service.
+
+**Recommendation**: Start with Local AI transcription for the most reliable experience.
 
 See the [Voice-to-Text Guide](/docs/feature-guide/voice-to-text) for more details.
 
@@ -152,8 +154,7 @@ VRCT collects anonymous usage statistics through [PostHog](https://posthog.com) 
 Yes! You can opt out of telemetry at any time:
 1. Open the Config Window
 2. Navigate to the **Other** tab
-3. Toggle **Help improve the product** off
-4. Click Save
+3. Toggle **Support Our Development** off (the change applies immediately)
 
 When telemetry is disabled, **no data is collected or transmitted** at all.
 
@@ -180,18 +181,15 @@ See the [Telemetry Guide](/docs/feature-guide/telemetry) for detailed privacy in
 Voice Typing Mode allows you to input text into VR applications by speaking. When enabled:
 1. Your voice is transcribed in real-time
 2. The transcribed text is automatically copied to clipboard
-3. The text is pasted into the active VR application
+3. The text is pasted into the app that SteamVR is running (for example, VRChat)
 
-This works **without using OSC**, so it supports any VR application that accepts clipboard input.
+This works **without using OSC**. Only messages from your mic are used.
 
 ---
 
 ### Q: Which VR applications support Voice Typing Mode?
 
-Voice Typing Mode works with any VR application that supports clipboard paste input, including:
-- **VRChat**: World search, settings, any text input
-- **VR Games**: Chat, configuration menus
-- **Productivity Apps**: Text input in VR office applications
+VRCT pastes the text only into the app that SteamVR is running (for example, VRChat world search, settings, or any text input). The app must accept paste input. Other windows are not pasted into; if the app's window is not found, the text is only copied to the clipboard.
 
 ---
 
@@ -199,25 +197,24 @@ Voice Typing Mode works with any VR application that supports clipboard paste in
 
 1. Put on your VR headset
 2. Open VRCT Config Window
-3. Go to **VR Tab**
-4. Check the **Enable Voice Typing Mode** checkbox
-5. Click Save
-6. Ensure Voice2Chatbox transcription is enabled
-7. Speak into your microphone
+3. Go to **Other Tab**
+4. Turn on **Voice Typing Mode** (the change applies immediately)
+5. Ensure Voice2Chatbox transcription is enabled
+6. Speak into your microphone
 
 ---
 
 ### Q: Can I use Voice Typing Mode on desktop?
 
-No, Voice Typing Mode only works when you're in VR (using SteamVR or compatible runtime). In desktop mode, transcribed text will not be pasted into applications.
+Only partly. Without SteamVR, the transcribed text is copied to the clipboard but not pasted into applications.
 
 ---
 
 ### Q: What languages does Voice Typing Mode support?
 
 Voice Typing Mode supports all languages supported by your selected transcription engine:
-- **Whisper**: 99+ languages including Japanese, Chinese, Korean, etc.
-- **Google**: Depends on Google's language support
+- **Local AI transcription**: Depends on the selected model (Whisper supports 99+ languages)
+- **Google** and API engines: Depend on the service's language support
 
 The language used for transcription depends on your Voice2Chatbox language settings.
 
@@ -226,9 +223,9 @@ The language used for transcription depends on your Voice2Chatbox language setti
 ### Q: Why isn't Voice Typing Mode working?
 
 Common solutions:
-1. **Verify you're in VR**: Voice Typing Mode only works in VR mode (SteamVR active)
+1. **Verify SteamVR is running**: Without SteamVR, the text is only copied, not pasted
 2. **Check Voice2Chatbox**: Enable the Voice2Chatbox toggle to start transcription
-3. **Ensure VR app is active**: The target VR application must be in focus
+3. **Check the target app**: Text is pasted only into the app that SteamVR is running
 4. **Verify clipboard support**: Target application must support paste operations
 5. **Check microphone settings**: Ensure your microphone is properly configured
 6. **Restart VRCT**: If settings changes don't take effect

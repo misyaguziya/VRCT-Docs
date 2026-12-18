@@ -66,13 +66,13 @@ When multiple target languages are set, the translated messages will be displaye
 You can select translation engines.
 - Click the translation engine name area to display the selection menu.  
 ![main-window-translation-engine-select-step2.png](./img/main-window-translation-engine-select-step2.png)
-- Select the translation engine you want to use for that target language.
+- Select the translation engine you want to use. The engine is saved for each preset tab.
     - Google, DeepL, Bing, Papago, etc.
     - API-based engines
     - AI-based engines
     - others (continuously adding...)
-- default engines are AI Translation(m2m100 model).
-    - Reference : https://huggingface.co/docs/transformers/model_doc/m2m_100
+- The default engine is **Local AI translation** (NLLB-200 distilled 600M model).
+    - Reference : https://huggingface.co/facebook/nllb-200-distilled-600M
     - You can select different AI models in the Config Window. Refer to the [Translation Guide](./config-translation).
 
 ## Chat History
@@ -88,7 +88,7 @@ Type your message here to send it via chat.
 - You can use the following keyboard shortcuts:
     - Press **Enter** to send.
     - Press **Shift + Enter** to insert a line break.
-    - Press **Shift + Up Arrow** to recall the last sent message for editing.
+    - Press **Shift + Up Arrow** to recall earlier sent messages for editing, and **Shift + Down Arrow** to go back to newer ones.
 
 ## Configuration Button
 ![main-window-config.png](./img/main-window-config.png)  
@@ -106,15 +106,15 @@ For details, refer to the [VRC Mute Sync Guide](./config-other#general).
 When a new version of VRCT is available, an update button appears in the top bar.  
 Select it to open the Updater screen, where you can install the latest version or choose another version and build. See the [Updater Tab](./config-updater) page for details.
 
-## Overlay(VR) Button
+## VR Overlay Button {#overlayvr-button}
 ![main-window-overlay-vr-button.png](./img/main-window-overlay.png)  
-Opens the Overlay(VR) Config Window.
+Opens the VR settings (**VR UI** / **Subtitle Overlay (Classic)**) in a pop-up. These are the same settings as the VR tab of the Config Window.
 ![overlay-vr-window](./img/main-window-overlay-window.png)  
-For details, refer to the [Overlay(VR) Guide](./config-vr).
+For details, refer to the [VR Tab Guide](./config-vr).
 
 ## Help Button
 ![main-window-help-menu.png](./img/main-window-help.png)  
-Opens the help menu with links to documentation.
+Opens this documentation (UI Guide) in your web browser.
 
 ## Message Log Font Size Slider
 ![main-window-quick-menu-font-size.png](./img/main-window-font-size.png)  

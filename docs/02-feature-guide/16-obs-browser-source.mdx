@@ -19,7 +19,7 @@ your stream or recording — no external overlay tool required.
 - The page is driven by the same real-time data as the
   [WebSocket Integration](/docs/feature-guide/websocket-integration) feature, so
   what appears in OBS matches what VRCT transcribes and translates.
-- Text color and the server port are configurable.
+- The port, the number of messages, the display and fade-out times, and the font size, color, and outline are configurable.
 - The page connects to the WebSocket server with its access token automatically, so you do not need to copy the token into OBS. See [WebSocket Integration](/docs/feature-guide/websocket-integration#access-token).
 
 :::info
@@ -33,8 +33,8 @@ the built-in page is the simplest option.
 
 1. Open VRCT and go to **Config Window**.
 2. In the **Advanced** tab, find the **OBS Browser Source** section and
-   enable it. The WebSocket server feeds the page, so keep it enabled as well.
-   While the OBS Browser Source is enabled, the WebSocket server setting is locked.
+   enable it. The WebSocket server feeds the page. If it is off, it is turned on
+   automatically. While the OBS Browser Source is enabled, the WebSocket server setting is locked.
 3. Note the URL and port shown in the settings (default host `127.0.0.1`).
 
 ![OBS Browser Source settings in the Advanced tab](../03-ui-guide/detail-config/img/config-advanced-obs.png)
@@ -53,10 +53,17 @@ the built-in page is the simplest option.
 
 | Setting | Description |
 |---|---|
-| Enable OBS browser source | Starts / stops the built-in HTTP server. |
-| Port | TCP port the page is served on. Change it if the default is already in use. |
-| Text color | Color of the subtitle text rendered in the browser source. |
-| WebSocket server | Must be enabled — it supplies the real-time data to the page. It is locked while the OBS Browser Source is enabled. |
+| Enable OBS Browser Source | Starts / stops the built-in HTTP server. |
+| OBS URL (click to copy) | Copies the page URL. |
+| OBS Port | TCP port the page is served on (default `2232`). Change it if the default is already in use. |
+| Max Messages | Number of messages shown at once (default 14). |
+| Display Duration (sec) | How long a message is displayed (default 60). |
+| Fade-out Duration (sec) | Length of the fade-out (default 12). |
+| Font Size (px) | Text size (default 40). |
+| Font Color (#RRGGBB) | Color of the subtitle text (default `#FFFFFF`). |
+| Outline Thickness (px) | Thickness of the text outline (default 3). |
+| Outline Color (#RRGGBB) | Color of the text outline (default `#000000`). |
+| WebSocket server | Supplies the real-time data to the page. It is turned on automatically and locked while the OBS Browser Source is enabled. |
 
 :::note
 Exact labels and the default port are shown in the Config Window. If OBS shows a

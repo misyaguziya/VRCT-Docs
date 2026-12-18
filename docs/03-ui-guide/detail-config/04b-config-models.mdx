@@ -58,7 +58,7 @@ The bottom of the tab shows the total size of the models on this PC.
 
 If you cannot connect to Hugging Face, you can download from a mirror.
 
-- **Source URL**: Enter a host name that starts with `https://`. A port is allowed, but a path or credentials are not.
+- **Download source URL**: Enter an HTTPS origin with a host and an optional port. Omit paths, credentials, queries, and fragments.
 - **Use hf-mirror.com**: Sets the mirror in one click.
 
 Files from any source are checked in the same way.
@@ -68,3 +68,6 @@ Files from any source are checked in the same way.
 - **The connection was lost**: Check your connection and download again.
 - **The file does not match the SHA-256 in the catalog**: Check the source and download again.
 - **Not enough disk space**: Free up the space shown and try again.
+- **The model could not be loaded**: Download it again.
+- **A model in use cannot be deleted**: Select another model or cancel the download first.
+- **Some files could not be deleted**: Close apps that use the model, and reinstall it if needed.

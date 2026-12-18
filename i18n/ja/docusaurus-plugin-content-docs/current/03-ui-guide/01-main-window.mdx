@@ -66,13 +66,13 @@ sidebar_label: メインウィンドウ
 翻訳エンジンを選択できます。
 - 翻訳エンジン名領域をクリックして選択メニューを表示します。  
 ![main-window-translation-engine-select-step2.png](./img/main-window-translation-engine-select-step2.png)
-- その対象言語に使用したい翻訳エンジンを選択します。
+- 使用したい翻訳エンジンを選択します。エンジンはプリセットタブごとに保存されます。
     - Google、DeepL、Bing、Papago など
     - APIベースのエンジン
     - AIベースのエンジン
     - その他（継続的に追加中...）
-- デフォルトエンジンはAI翻訳（m2m100モデル）です。
-    - 参照：https://huggingface.co/docs/transformers/model_doc/m2m_100
+- デフォルトエンジンは **ローカル AI 翻訳**（NLLB-200 distilled 600M モデル）です。
+    - 参照：https://huggingface.co/facebook/nllb-200-distilled-600M
     - コンフィグウィンドウで異なるAIモデルを選択できます。[翻訳ガイド](./config-translation)を参照してください。
 
 ## チャット履歴
@@ -88,7 +88,7 @@ sidebar_label: メインウィンドウ
 - 以下のキーボードショートカットを使用できます：
     - **Enter**を押して送信します。
     - **Shift + Enter**を押して行改行を挿入します。
-    - **Shift + 上矢印**を押して前回送信したメッセージを編集用に呼び出します。
+    - **Shift + 上矢印**で過去に送信したメッセージを編集用に呼び出し、**Shift + 下矢印**で新しいほうへ戻ります。
 
 ## コンフィグボタン
 ![main-window-config.png](./img/main-window-config.png)  
@@ -106,15 +106,15 @@ OSCの設定によりVRCTがOSCデータを受信できない場合は、この�
 新しいバージョンのVRCTが利用可能な場合、上部バーにアップデートボタンが表示されます。  
 選択すると、アップデート画面が開きます。最新版をインストールするほか、別のバージョンやデバイス構成を選ぶこともできます。詳細は[アップデートタブ](./config-updater)を参照してください。
 
-## オーバーレイ（VR）ボタン
+## VRオーバーレイボタン {#オーバーレイvrボタン}
 ![main-window-overlay-vr-button.png](./img/main-window-overlay.png)  
-オーバーレイ（VR）コンフィグウィンドウを開きます。
+VR の設定（**VR UI**／**字幕オーバーレイ（従来）**）をポップアップで開きます。コンフィグウィンドウの VR タブと同じ設定です。
 ![overlay-vr-window](./img/main-window-overlay-window.png)  
-詳細については、[オーバーレイ（VR）ガイド](./config-vr)を参照してください。
+詳細については、[VRタブガイド](./config-vr)を参照してください。
 
 ## ヘルプボタン
 ![main-window-help-menu.png](./img/main-window-help.png)  
-ドキュメントリンク付きのヘルプメニューを開きます。
+このドキュメント（UIガイド）をブラウザで開きます。
 
 ## メッセージログフォントサイズスライダー
 ![main-window-quick-menu-font-size.png](./img/main-window-font-size.png)  

@@ -14,10 +14,9 @@ The tab is split into a **Mic** section and a **Speaker** section.
 Select the microphone for your voice input.
 
 ![config-device-mic-01.png](./img/config-device-mic-01.png)
+**Mic Device** has two parts:
 - **Auto Select**: Automatically selects the default system microphone.
-- **Host/Driver**: Manually choose a specific microphone from the list.
-    - **Host**: The audio host (e.g., MME, WASAPI, DirectSound).
-- **Device**: The specific microphone device available under the selected host.
+- **Device**: Turn off **Auto Select** to choose a microphone from the list.
 
 ### Mic Sensitivity Settings
 
@@ -43,15 +42,12 @@ Start with **VAD (Auto)** if your mic picks up game or music audio. Switch to **
 
 Select the speaker or headphones for receiving audio to be translated.
 
-- **Auto Select**: Automatically switches to the output device that is actually playing sound (since v3.5.0). You no longer need to reselect the speaker device when the output of a game or call changes.
-- **Device**: The specific speaker device available under the selected host.
-    - Speaker Host/Driver is WASAPI only. Cannot be changed.
-
 ### Speaker audio source
 Since v4.0.0, choose where the speaker audio comes from:
 
-- **Device**: Use audio played on the selected playback device (the behavior of earlier versions).
-- **App**: Use audio from the selected app only. For example, choose VRChat so that a browser or music player playing on the same headphones is not transcribed.
+- **Device**: Use audio played on the selected **Playback device** (the behavior of earlier versions).
+    - **Auto Select**: Automatically switches to the output device that is actually playing sound (since v3.5.0). You no longer need to reselect the speaker device when the output of a game or call changes. Turn it off to choose a playback device from the list.
+- **App**: Use audio from the **Selected app** only. For example, choose VRChat so that a browser or music player playing on the same headphones is not transcribed.
     - If the app is not in the list, play audio in the app and reopen the list.
     - Until you choose an app, audio comes from the current device.
 

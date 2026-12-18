@@ -35,15 +35,14 @@ Make sure you have selected the correct speaker/audio output device in VRCT sett
 
 ## Configuration
 
-### Select Speaker Device
+### Select the Speaker Audio Source
 
 1. Open the Config Window (click the gear icon)
-2. Navigate to the **Device** section
-3. Select your audio output device from the speaker dropdown list
-4. Click Save
+2. Navigate to the **Device** tab
+3. In **Speaker audio source**, choose **Device** and select the playback device (or keep **Auto Select** on), or choose **App** and select the app, such as VRChat. The change applies immediately.
 
 :::tip[Tip]
-Select the same device that VRChat is using for audio output.
+Select the same device that VRChat is using for audio output, or choose **App** and VRChat to keep other apps' audio out.
 :::
 
 For detailed device configuration, see the [Device Config Guide](/docs/config-device).
@@ -51,8 +50,8 @@ For detailed device configuration, see the [Device Config Guide](/docs/config-de
 ### Adjust Transcription Settings
 
 1. Open the Config Window
-2. Navigate to the **Transcription** section
-3. Configure speaker transcription settings, such as Speaker Record Timeout and Speaker Phrase Timeout
+2. Navigate to the **Transcription** tab
+3. Configure speaker transcription settings, such as **Recording time limit** and **Pause between phrases** in the Speaker section
 
 For detailed transcription settings, see the [Transcription Config Guide](/docs/config-transcription).
 
@@ -81,8 +80,8 @@ For details, see the [Device Tab](/docs/config-device) page.
 ### With Translation
 
 1. Enable both Translation and Speaker2Log toggles
-2. Set the expected source language
-3. Set your preferred target language
+2. Set **Target Language** to the language the other players speak (the speaker is recognized in this language)
+3. Set **Your Language** to the language you want to read
 4. When others speak, their speech will be transcribed and translated
 5. View both original and translated text in the chat history
 
@@ -112,7 +111,7 @@ If you change the speaker device in Windows while VRCT is transcribing the speak
 
 ### Privacy Considerations
 
-Be aware that Speaker2Log transcribes ALL audio from the selected device, including:
+Be aware that, with **Device** as the speaker audio source, Speaker2Log transcribes ALL audio from the selected device (with **App**, only that app's audio), including:
 - VRChat voice chat
 - Desktop audio
 - Music, videos, or other applications using that audio device
@@ -124,7 +123,7 @@ Be aware that Speaker2Log transcribes ALL audio from the selected device, includ
 1. **Clear Audio Source**: Ensure good audio quality from VRChat
 2. **Reduce Background Noise**: Minimize desktop audio from other applications
 3. **Proper Volume Levels**: Set VRChat voice volume to appropriate levels
-4. **Select Correct Language**: Configure the expected language in settings
+4. **Select Correct Language**: Set **Target Language** to the language the other players speak
 
 ### For VRChat Usage
 
@@ -155,14 +154,14 @@ Be aware that Speaker2Log transcribes ALL audio from the selected device, includ
 - Test audio playback in Windows
 
 :::note[v3.5.1]
-Set **Speaker Record Timeout** to **0** to disable the recorder's wall-clock timeout. Recording remains available until silence detection or **Speaker Phrase Timeout** ends the phrase.
+Set **Recording time limit** (formerly *Speaker Record Timeout*) to **0** to disable the recorder's wall-clock timeout. Recording remains available until silence detection or **Pause between phrases** (formerly *Speaker Phrase Timeout*) ends the phrase.
 :::
 
 ### Poor Transcription Accuracy
 
 - Increase VRChat voice volume
 - Reduce background application audio
-- Select the correct source language
+- Set **Target Language** to the language being spoken
 - Try a different transcription engine
 - Check audio output quality
 

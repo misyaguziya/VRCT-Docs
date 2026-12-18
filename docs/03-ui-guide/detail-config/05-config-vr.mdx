@@ -9,7 +9,42 @@ sidebar_label: VR Tab
 # VR Tab
 Customize the VR settings in the VR Tab of the Config Window.
 
-## Overlay Overview
+Since v4.0.0, the VR tab has two tabs: **VR UI** and **Subtitle Overlay (Classic)**. **Common Settings** are shown below both. The **VR overlay** button on the main window opens the same settings as a pop-up.
+
+:::note[v4.0.0]
+The screenshots on this page are from v3.6.
+:::
+
+## VR UI
+
+![VR UI section of the VR tab](./img/vr-ui-beta.png)
+
+- **Show the VR UI**: Show or hide the wrist launcher and windows inside VR. The status shows whether VRCT is connected to SteamVR or waiting for it. The settings below can be changed only while the VR UI is on.
+
+### Log Window
+- **Log window layout**: **History**, **Subtitle (multi-line)**, or **Subtitle (one line)**. Each layout keeps its own settings. You can also switch layouts on the VR log toolbar.
+- **Text size**: History: 14 to 28 px (the original; the translation scales with it). Subtitles: 16 to 56 px (the translation; the original and the time are about two thirds of it).
+- **Log opacity**: 20% to 100%.
+- **Display Duration** and **Fadeout Duration** (subtitle layouts only): Display Duration is the time from the last message until fading begins (1 to 60 seconds). Set Fadeout Duration to 0 to keep the subtitles visible.
+- **Anchor**: **World**, **Left**, **Right**, or **Head**. For a subtitle layout, the new anchor takes effect the next time you switch to that layout.
+- **Position**: Brings the log window back into view.
+- Some of these controls need the VR UI to be on and connected to SteamVR.
+
+### Launcher
+- **Launcher hand**: **Left** or **Right**. Press the launcher with the laser from your other hand.
+- **Show only when looking at the wrist**: The launcher appears only when you turn your wrist toward your face (on by default).
+- **Reset the launcher position and size**: Use this if you lose the launcher in VR. It restores the default position and size and switches the launcher back to the left hand.
+
+### Controls
+- **Pointer angle (up)**: Tilts the lasers up so they point where VRChat's pointer does (-30° to 30°, default 12°).
+- **Button tooltips**: Shows the name and state of a button while you point at it (on by default).
+- **VR UI button bindings (SteamVR)**: Opens SteamVR on the desktop to check or change the VR UI's controller bindings. To keep VRChat from reacting while you point at the VR UI, turn on **Enable global input from overlays** in SteamVR.
+
+See the [VR UI guide](/docs/feature-guide/vr-ui) for how to use it inside VR.
+
+## Subtitle Overlay (Classic)
+
+The classic subtitle overlays. The VR UI log window can also show single-line and multi-line subtitles. **Go to VR UI settings** switches to the VR UI tab.
 
 <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '8px' }}>
   <iframe
@@ -23,9 +58,11 @@ Customize the VR settings in the VR Tab of the Config Window.
 
 ### Enable Overlay
 ![config-vr-overlay-01.png](./img/config-vr-overlay-01.png)
-- **Single line / Multiple Line**: Choose between single-line or multi-line overlay display.
+- **Single line / Multiple Lines**: Choose the overlay to configure. Each overlay has its own settings.
     - **Single line**: Displays one line of text at a time.
-    - **Multiple Line**: Displays multiple lines of text simultaneously.
+    - **Multiple Lines**: Displays multiple lines of text simultaneously.
+- **Enable**: Turns the selected overlay on or off.
+- **Send Sample Texts To Overlay**: Sends sample text so you can check the position in VR.
 
 ### Overlay Position and Rotate Controls
 - **Position Controls**: Adjust the overlay position on the screen.
@@ -36,14 +73,14 @@ Customize the VR settings in the VR Tab of the Config Window.
     - Use the rotation buttons to rotate the overlay clockwise or counterclockwise.
 - **Lock position** (padlock button, right of the Position/Rotation switch): Locks the position and rotation of that overlay. The single-line and multiple-line overlays are locked separately.
     - While locked, you cannot grab and move the overlay in VR, and the position and rotation controls in this screen are disabled.
-    - **Reset to Default Settings** leaves a locked overlay's position, rotation, and lock as they are.
+    - **Reset to Default Settings** resets only the overlay shown. It leaves a locked overlay's position, rotation, and lock as they are.
 
 ![config-vr-overlay-03.png](./img/config-vr-overlay-03.png)
 
 ### Overlay Window Settings
 ![config-vr-overlay-04.png](./img/config-vr-overlay-04.png)
 - **Opacity**: Adjust the transparency of the overlay.
-    - Move the slider to set the desired opacity level (0% to 100%).
+    - Move the slider to set the desired opacity level (10% to 100%).
 - **UI Scaling**: Adjust the size of the overlay UI elements.
     - Move the slider to increase or decrease the UI scaling percentage.
 - **Display Duration** : Set how long the overlay remains visible.
@@ -55,60 +92,10 @@ Customize the VR settings in the VR Tab of the Config Window.
     - **Left Hand**: When selected, the overlay will follow the position of the left controller.
     - **Right Hand**: When selected, the overlay will follow the position of the right controller.
 
-### Common Settings
+## Common Settings
 ![config-vr-overlay-05.png](./img/config-vr-overlay-05.png)
-- **Show Only Translated Messages**: When enabled, only translated messages will be displayed in the overlay.
+- **Show Only Translated Messages**: When enabled, only translated messages are displayed. Applies to both the VR UI log window and the classic subtitle overlay.
 
-## VR UI
-
-:::note[v4.0.0]
-Since v4.0.0, the VR tab has two tabs: **VR UI** and **Subtitle overlay (legacy)**. The VR UI log window can also show 1-line and multi-line subtitles. The screenshot below is from v3.6.
+:::info[Voice Typing Mode]
+Since v4.0.0, **Voice Typing Mode** is in the [Other Tab](./config-other#general). See the [Voice Typing Mode guide](/docs/feature-guide/voice-typing-mode).
 :::
-
-![VR UI section of the VR tab](./img/vr-ui-beta.png)
-
-- **Show the VR UI**: Show or hide the wrist launcher and windows inside VR. The status shows whether VRCT is connected to SteamVR or waiting for it.
-- **Reset the launcher position and size**: Return the launcher to your left wrist at its default position and size. Use this if you lose the launcher in VR.
-- **VR UI button settings (SteamVR)**: Opens SteamVR's binding screen on the desktop to check or change the VR UI buttons. To stop VRChat from reacting while you point at the VR UI, turn on **Enable global input from overlays** in SteamVR.
-- **Log window form**: History, Subtitles (multi-line), or Subtitles (1 line), with the text size, display time, fade-out time, and anchor for each form. These can be changed while the VR UI is on and connected to SteamVR.
-
-See the [VR UI guide](/docs/feature-guide/vr-ui) for how to use it inside VR.
-
-## Voice Typing Mode
-
-Voice Typing Mode enables hands-free text input into VR applications by automatically pasting transcribed voice into the active application.
-
-### Enable Voice Typing Mode
-
-![config-vr-voice-typing.png](./img/config-vr-voice-typing.png)
-
-- **Enable Voice Typing Mode** (checkbox)
-- Voice transcription is automatically copied to clipboard and pasted into active VR applications
-
-:::note[Note]
-Voice Typing Mode only functions when running in VR. Desktop mode will not copy to clipboard or paste.
-:::
-
-### How Voice Typing Mode Works
-
-1. You speak into your microphone (with Voice2Chatbox enabled)
-2. Your speech is transcribed to text
-3. The text is automatically copied to the system clipboard and pasted into the active VR application's focused text field
-
-### Requirements
-
-- Active VR session (SteamVR or compatible VR runtime)
-- Voice2Chatbox enabled (microphone transcription active)
-- Target VR application must support clipboard paste
-- Microphone properly configured in [Device Config](/docs/config-device)
-
-### Use Cases
-
-Voice Typing Mode is useful for:
-- **VRChat World Search**: Search for worlds by speaking world names
-- **Japanese Input**: Input Japanese text without complex IME setup
-- **VRChat Settings**: Text input in configuration menus
-- **Multiplayer Games**: Chat without removing your headset
-- **Any VR App**: Works with any application supporting clipboard paste
-
-See the [Voice Typing Mode Guide](/docs/feature-guide/voice-typing-mode) for detailed usage instructions and troubleshooting.
