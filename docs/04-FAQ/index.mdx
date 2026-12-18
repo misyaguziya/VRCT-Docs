@@ -114,9 +114,9 @@ See the [Chat Transcribe Guide](/docs/feature-guide/chat-transcribe) for details
 
 ### Q: Can I control VRCT from inside VR?
 
-Yes, since v3.6.0 (Beta). The **VR UI** shows a launcher on your wrist, so you can turn features on and off and open the log and settings without leaving VR.
+Yes. The **VR UI** (since v3.6.0) shows a launcher on your wrist, so you can turn features on and off and open the log and settings without leaving VR. Since v4.0.0 it also has a VR keyboard.
 
-See the [VR UI (Beta) Guide](/docs/feature-guide/vr-ui) for details.
+See the [VR UI Guide](/docs/feature-guide/vr-ui) for details.
 
 ---
 
@@ -138,10 +138,10 @@ Check the [GitHub Issues page](https://github.com/misyaguziya/VRCT/issues) for t
 
 ### Q: What is telemetry in VRCT?
 
-VRCT collects anonymous usage statistics through [Aptabase](https://aptabase.com) to help improve the application. The collected data includes:
-- When you start and close the app
-- Session duration (via heartbeat every 5 minutes)
-- Which features you use (translation, transcription, etc.)
+VRCT collects anonymous usage statistics through [PostHog](https://posthog.com) to help improve the application (since v4.0.0; earlier versions used Aptabase). The collected data includes:
+- An event each time you start the app, with the engines, models, and languages you use
+- A summary of the previous session: how many messages were processed and how long processing took
+- Error types (no error messages, paths, or content)
 
 **Important**: No personally identifiable information, input content, or voice data is ever collected or transmitted.
 
@@ -167,7 +167,7 @@ VRCT guarantees:
 - ✅ No voice audio data recorded or sent
 - ✅ No UI state information tracked
 - ✅ Immediate stop of all communication when disabled
-- ✅ HTTPS-only encrypted transmission via Aptabase
+- ✅ HTTPS-only encrypted transmission to PostHog
 
 See the [Telemetry Guide](/docs/feature-guide/telemetry) for detailed privacy information.
 

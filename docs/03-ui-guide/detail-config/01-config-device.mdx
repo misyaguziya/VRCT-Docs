@@ -47,6 +47,16 @@ Select the speaker or headphones for receiving audio to be translated.
 - **Device**: The specific speaker device available under the selected host.
     - Speaker Host/Driver is WASAPI only. Cannot be changed.
 
+### Speaker audio source
+Since v4.0.0, choose where the speaker audio comes from:
+
+- **Device**: Use audio played on the selected playback device (the behavior of earlier versions).
+- **App**: Use audio from the selected app only. For example, choose VRChat so that a browser or music player playing on the same headphones is not transcribed.
+    - If the app is not in the list, play audio in the app and reopen the list.
+    - Until you choose an app, audio comes from the current device.
+
+The same choice is available in the VR settings window of the [VR UI](/docs/feature-guide/vr-ui).
+
 :::note[v3.5.0]
 The audio pipeline was reworked for stability. Hangs when switching devices and false loopback detections were resolved. A stalled audio stream recovers automatically.
 :::

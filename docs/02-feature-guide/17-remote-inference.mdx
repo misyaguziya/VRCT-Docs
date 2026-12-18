@@ -1,0 +1,112 @@
+---
+sidebar_position: 17
+slug: /feature-guide/remote-inference
+title: Remote Inference on Another PC
+description: Keep VRCT on the VRChat PC and leave only speech recognition and translation to OpenAI-compatible servers on another PC.
+sidebar_label: Remote Inference
+---
+
+# Remote Inference on Another PC
+
+If your VRChat PC has little GPU headroom, you can leave the heavy work, **speech recognition and translation**, to another PC on your network. VRCT itself stays on the VRChat PC.
+
+- VRCT still captures the mic and speaker audio on the VRChat PC, so you do not need to route audio (for example with NDI) to the other PC.
+- For each utterance, VRCT sends the audio (after its own VAD) to the speech recognition server, and the text to translate to the translation server.
+- Both servers must offer an **OpenAI-compatible API**. VRCT connects to them with the **Custom** transcription engine and the **OpenAI Compatible** translation service.
+
+:::caution[Tested setup]
+This procedure was tested with VRCT **v4.0.0-beta.1** on **one PC** through its LAN address, with speaches (`Systran/faster-whisper-small`) and llama.cpp's `llama-server` (Qwen2.5 3B Q4_K_M) in Docker, using the mic only. The following are **not verified**: two physical PCs, the firewall rules, speaker (Listen) transcription, LM Studio as the translation server, and the final v4.0.0 release.
+:::
+
+## What You Need
+
+- **VRChat PC**: VRCT v4.0.0 or later.
+- **Server PC**: A PC on the same network, ideally with a GPU.
+    - An OpenAI-compatible **speech-to-text** server, for example [speaches](https://github.com/speaches-ai/speaches).
+    - An OpenAI-compatible **chat** server for translation, for example llama.cpp's `llama-server`.
+    - The example commands below use Docker with an NVIDIA GPU (`--gpus=all`).
+- The server PC's LAN IP address. In the examples it is written as `<server-ip>`.
+- An API key of your choice for each server. VRCT does not accept an empty key.
+
+## 1. Start the Speech Recognition Server
+
+Example with speaches in Docker:
+
+```bash
+docker run --gpus=all -p 8000:8000 -e API_KEY=<your-key> \
+  -v hf-hub-cache:/home/ubuntu/.cache/huggingface/hub \
+  ghcr.io/speaches-ai/speaches:latest-cuda
+```
+
+**Download a model before you set up VRCT.** Until a model is downloaded, `/v1/models` returns an empty list, and VRCT does not accept a server with no models.
+
+```bash
+curl -X POST -H "Authorization: Bearer <your-key>" http://<server-ip>:8000/v1/models/Systran/faster-whisper-small
+curl -H "Authorization: Bearer <your-key>" http://<server-ip>:8000/v1/models
+```
+
+The second command should list the model. With an API key set, speaches requires the key for every request, including `/health`.
+
+## 2. Start the Translation Server
+
+Example with llama.cpp's `llama-server` in Docker:
+
+```bash
+docker run --gpus=all -p 8080:8080 ghcr.io/ggml-org/llama.cpp:server-cuda \
+  -hf Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M --host 0.0.0.0 --port 8080 \
+  --api-key <your-key> -ngl 99 -c 4096
+```
+
+Check that `GET http://<server-ip>:8080/v1/models` (with the key) lists the model.
+
+## 3. Open the Ports on the Server PC
+
+Allow the ports (8000 and 8080 in the examples) in the server PC's firewall, **for the Private network profile and your local subnet only**.
+
+:::danger[Security]
+The traffic is plain HTTP and is not encrypted. Use this setup only on a network you trust, or over a VPN. Do not expose these ports to the internet.
+:::
+
+## 4. Set Up Speech Recognition in VRCT
+
+1. Open the Config Window and go to the [Transcription Tab](/docs/config-transcription).
+2. Choose the **Custom** card and press **Set up**.
+3. Enter `http://<server-ip>:8000/v1` in **Server URL** and save.
+4. Enter the server's key in **API key** and save. When the key is accepted, the server's models appear in **Model**.
+5. Choose the model (for example `Systran/faster-whisper-small`).
+6. If **Use a different engine for the speaker** is on, choose **Custom** for the speaker as well.
+7. Check **Current recognition**. Both the mic and the speaker should show **Custom**.
+
+## 5. Set Up Translation in VRCT
+
+1. Go to the [Translation Tab](/docs/config-translation) and choose the **OpenAI Compatible** service card.
+2. Enter `http://<server-ip>:8080/v1` in **OpenAI-Compatible Endpoint URL** and save.
+3. Enter the server's key in **OpenAI-Compatible API Key** and save.
+4. Choose the model in **Select OpenAI-Compatible Model**.
+5. On the main window, choose **OpenAI Compatible** as the translation engine.
+
+## Notes
+
+:::warning[speech.cpp models stay on this PC]
+The speech.cpp models (the language-specific and multilingual models of **Local AI transcription**) always run on the VRChat PC. VRCT cannot ask the server to run them. To leave recognition to the server, set **Custom** for each side instead of **Local AI transcription** with a speech.cpp model. A side left on Local AI transcription keeps using this PC's CPU or GPU.
+:::
+
+- In v4.0.0-beta.1, a speech.cpp model assigned to a language took priority over the Custom server for that language. From beta.2 on, the model is chosen per side instead. If you used per-language models in beta.1, check **Current recognition** after updating.
+- **Hint words** are not used with API engines, including Custom.
+- The **Fallback engine** is used only when a speech.cpp model does not support the language. You can choose Custom there if you keep a speech.cpp model on a side and want unsupported languages to go to the server.
+
+## Expected Latency
+
+Measured in the tested setup above (from VRCT's log, mic only):
+
+- Speech recognition (speaches, warm): 362 to 660 ms per utterance (median 547 ms)
+- Translation: 47 to 534 ms (median 148 ms)
+- From the end of speech to the translated text: 470 to 1,037 ms (median 710 ms)
+
+A cold start is much slower. The first recognition took about 10 seconds to load the model, and the first translation took about 2.4 seconds. speaches unloads a model after 300 seconds without use by default, so the next utterance after a pause is slow again.
+
+## Troubleshooting
+
+- **No models appear after saving the key**: Download a model on the speech server first, and check that `/v1/models` lists it.
+- **The key is not accepted**: Check the URL (it ends with `/v1`), the key, the firewall, and that the server is running.
+- **Testing with curl on Windows**: Sending Japanese text in a JSON body with `-d` may break the UTF-8 encoding. Use English test text, or send the body from a file with `--data-binary @file`.

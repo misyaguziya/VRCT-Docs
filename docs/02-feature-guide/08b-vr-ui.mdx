@@ -1,17 +1,17 @@
 ---
 sidebar_position: 8.5
 slug: /feature-guide/vr-ui
-title: VR UI (Beta)
+title: VR UI
 description: Operate VRCT from inside VR with the wrist launcher and floating windows.
-sidebar_label: VR UI (Beta)
+sidebar_label: VR UI
 ---
 
-# VR UI (Beta)
+# VR UI
 
 Since **v3.6.0**, VRCT has a **VR UI** that you can operate from inside VR. A launcher appears on your wrist, and you can open windows for the log, language selection, and VR settings. You can turn Translation, Microphone (Voice2Chatbox), Listen (Speaker2Log), and Chat Transcribe on and off without taking off your headset.
 
-:::caution[Beta]
-The VR UI is in beta. Its layout and behavior may change in future releases.
+:::note[v4.0.0]
+v4.0.0 adds the **VR keyboard**, three forms for the log window (History, Subtitles (multi-line), Subtitles (1 line)), and more settings in the VR settings window. The VR panels follow SteamVR when it is closed or restarted.
 :::
 
 The VR UI is separate from the subtitle overlays described in the [Overlay Mode](/docs/feature-guide/overlay-mode) guide. You can use either one, or both.
@@ -24,7 +24,7 @@ The VR UI is separate from the subtitle overlays described in the [Overlay Mode]
 ## Turning the VR UI On
 
 1. Open the Config Window and go to the **VR** tab.
-2. In **VR UI (Beta)**, turn on **Show the VR UI**.
+2. On the **VR UI** tab, turn on **Show the VR UI**.
 
 To hide it again, turn this option off.
 
@@ -62,9 +62,21 @@ Each window can be moved and resized with your controller.
 
 ### Log Window
 
-- **Text size**: Change the text size within the range 14 to 28. Translated text changes size with it.
+Since v4.0.0, the log window has three forms. Each press of **Form** on the control bar switches History → Subtitles (multi-line) → Subtitles (1 line). Settings are saved per form.
+
+- **History**: Stacks messages in order.
+- **Subtitles (multi-line)**: Shows a few recent messages. They fade out after a while.
+- **Subtitles (1 line)**: Shows only the latest received message, large. The original and the translation use the same size and color, and the frame widens for long text.
+
+Other controls:
+
+- **Text size**: History: 14 to 28 (the original; the translation changes with it). Subtitles: 16 to 56 (the translation; the original and the time are about 2/3 of it).
 - **Opacity**: Each press changes the opacity in this order: 100%, 80%, 60%, 40%, then back to 100%.
-- **Subtitle overlays**: The subtitle overlays are a separate feature. See [Overlay Mode](/docs/feature-guide/overlay-mode).
+- **Display time and fade-out time** (subtitle forms): Set **Never fade** to keep the subtitles.
+- **Lock** (subtitle forms): The laser passes through the locked subtitles. To unlock, long-press the log button on the launcher.
+- **Show Only Translated Messages** in the VR tab applies to the log window too.
+
+The VR UI log window replaces most uses of the legacy subtitle overlays. See [Overlay Mode](/docs/feature-guide/overlay-mode) for the legacy overlays.
 
 ### Language Window
 
@@ -77,12 +89,30 @@ Use the Language window to change your language and recipient languages from VR.
 
 The VR settings window gives you quick access to settings you change often, such as:
 
-- Mic and speaker sensitivity
-- Speaker phrase timing
-- Subtitle overlay options
-- Volume check
+- Mic and speaker sensitivity, and the volume check
+- The speaker audio source (device or app)
+- Speaker phrase timing and max queued messages
+- The local AI transcription model for each side, and the local AI translation model for each translation engine (since v4.0.0)
+- Log window and subtitle overlay options
 
 Some settings are unavailable while the window is open or when the required device or model is not ready. Check your settings on the PC in that case.
+
+## VR Keyboard
+
+Since v4.0.0, you can type text in VR and send it to VRChat. Open the keyboard from the launcher, or set a shortcut.
+
+- **Keyboard language**: Japanese, English, Korean, Chinese (Simplified), and Chinese (Traditional). Japanese and Chinese input use a dictionary that is downloaded the first time (preparing it takes about 15 seconds, once).
+- **Send to (↵)**: **Send with VRCT** (translated and sent like a typed message) or **Paste to VRChat**. If VRChat is not found, the text is only copied.
+- **Previous / next sent message**: Recall messages you sent.
+- **Dictation**: Put a sentence recognized from the mic into the input field.
+- Moving the cursor, select all, copy, cut, paste, undo, and redo are available.
+
+Customize (in the keyboard settings):
+
+- **Keyboard opacity**, **Pin** (the keyboard does not move when grabbed), **Key sound** and its volume
+- **Show typing in VRChat**: Shows the typing indicator while you type, only when you send with VRCT.
+- **Shortcut to open**: None (wrist button only), press the stick twice, hold B / Y, or press B / Y twice.
+- **Key trigger depth**: Leave it to SteamVR, or adjust it yourself. The scale shows the set position and how far you are pressing now.
 
 ## Translation and Transcription While Settings Are Open
 
@@ -91,6 +121,7 @@ While the VR settings window is open, VRCT **pauses translation and transcriptio
 ## Troubleshooting
 
 - **The launcher does not appear**: Check that the VR UI is turned on in the VR tab, and that SteamVR is running.
+- **VRChat reacts while you point at the VR UI**: Turn on **Enable global input from overlays** in SteamVR. **VR UI button settings (SteamVR)** in the VR tab opens SteamVR's binding screen.
 - **The launcher is in the wrong place**: Use **Reset the launcher position and size** in the VR tab.
 - **A window is out of view**: Use **Recall** on the window, or reset the launcher position.
 - **A button does not respond**: The VR controls are locked while the Config Window is open. Close the Config Window to use them. Wait for a change to finish before you press the button again.

@@ -1,0 +1,70 @@
+---
+sidebar_position: 4.2
+slug: /config-models
+title: Models Tab
+description: Download, check, and delete the translation and transcription models that run on your PC.
+sidebar_label: Models Tab
+---
+
+# Models Tab
+
+:::note[v4.0.0]
+The Models tab is new in v4.0.0. No screenshot is available yet.
+:::
+
+The Models tab lists the translation and transcription models that run on this PC. Download or delete them here. Choose the model to use in the [Translation Tab](./config-translation) or the [Transcription Tab](./config-transcription).
+
+## Filters
+
+Two filters narrow down the list.
+
+- **Purpose**: **Speech recognition** (Whisper and speech.cpp models) or **Translation** (CTranslate2 and llama.cpp models).
+- **Priority**:
+    - **All**: Every model for the purpose.
+    - **Recommended**: A short list with a note on who each model suits.
+        | Model | For |
+        |---|---|
+        | Whisper small | CPU-only PCs |
+        | Cohere Transcribe 2.0 Nano | PCs with spare GPU capacity |
+        | PLaMo 3 Translate 0.8B | Translation between Japanese and English |
+        | NLLB-200 distilled 600M | Translation across many languages |
+    - **Lightweight**: Models with a download of up to 500 MB, smallest first.
+    - **Try higher accuracy**: Models to try for higher accuracy. A GPU is recommended.
+
+The heading shows how many models match, for example "Speech recognition models (2 of 19)" with **Recommended**. The model used by default is marked **Default**.
+
+## Each Model
+
+Each row shows the model's supported languages, its size, and its state: **Downloaded**, **Not downloaded**, **Partially downloaded**, or **Downloading**. A speech recognition model that a side is using shows **In use** with the side (mic or speaker).
+
+- **Download**: Downloads the model. The file is checked against the SHA-256 in VRCT's catalog.
+- **Resume**: Continues a download that stopped part way.
+- **Cancel**: Stops a download.
+- **Delete**: Deletes a downloaded model. A model in use cannot be deleted. Choose another model first.
+
+Open a model to see its supported languages and license: **Commercial use** (allowed, conditional, or non-commercial only), the license name, the original author, the changes made, what to show when you redistribute it, and the sources.
+
+:::caution[Licenses]
+Some models are for **non-commercial use only** (for example KLab-ASR and the NLLB-200 models). PLaMo 3 Translate is used under the PLaMo Community License. Check the license of each model before you use it.
+:::
+
+VRCT does not bundle these models. They are downloaded from Hugging Face when you choose them.
+
+## Total Size
+
+The bottom of the tab shows the total size of the models on this PC.
+
+## Download Source
+
+If you cannot connect to Hugging Face, you can download from a mirror.
+
+- **Source URL**: Enter a host name that starts with `https://`. A port is allowed, but a path or credentials are not.
+- **Use hf-mirror.com**: Sets the mirror in one click.
+
+Files from any source are checked in the same way.
+
+## Errors
+
+- **The connection was lost**: Check your connection and download again.
+- **The file does not match the SHA-256 in the catalog**: Check the source and download again.
+- **Not enough disk space**: Free up the space shown and try again.
